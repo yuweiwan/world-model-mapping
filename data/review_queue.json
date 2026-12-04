@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T21:27:35Z",
+  "updated_at": "2026-12-04T00:59:26Z",
   "papers": [
     {
       "id": "arxiv:2612.02452",
@@ -2019,7 +2019,7 @@
     {
       "id": "arxiv:2612.01249",
       "title": "Code World Models: Architectures, Capabilities, and Evaluation",
-      "title_zh": "",
+      "title_zh": "代码世界模型：架构、能力与评估",
       "authors": [
         "Yuqi Li",
         "Zike Wu",
@@ -2032,8 +2032,8 @@
       ],
       "affiliations": [],
       "abstract": "Code world models couple executable representations with generative video: programs determine selected world transitions, while learned generators depict their consequences. Their central design choice is which responsibilities to assign to code. This review organizes that choice into six roles: rules and discrete state, physical and kinematic simulation, scene and layout proxies, verification and gating, persistence and memory, and world authoring. We compare how existing systems implement these roles and distinguish them from interface design and operating horizon. Relative to learned-transition world models, explicit execution supports inspectable rules, targeted interventions, and persistent state, but introduces authoring costs, modeling assumptions, and an execution-rendering fidelity gap. We further examine when tasks benefit from physical simulation, when lightweight rules or geometry suffice, and when direct generation can preserve useful visual freedom. Task-dependent evidence from Coda-DaVinci and an illustrative PairedStateBench case study ground this analysis without implying a universal ranking. Finally, we organize benchmarks by the responsibilities they test and connect failure attribution to program correctness, interface sufficiency, observation fidelity, and sustained interaction.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "综述代码世界模型：以可执行程序决定部分世界状态转移，并用生成视频呈现后果；归纳六类代码职责，比较实现方式、优势与代价，并按职责梳理评测与失败归因。",
+      "contribution_zh": "提出六角色框架统一分析代码世界模型，厘清程序执行与生成渲染的分工，并给出任务相关证据和按职责组织的基准与失败归因视角。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.01249",
@@ -2048,11 +2048,14 @@
         "updated_at": "2026-12-01T08:22:11Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models"
+          "代码世界模型",
+          "世界模型",
+          "生成式仿真",
+          "机器人仿真",
+          "评测基准",
+          "物理智能"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -2072,6 +2075,14 @@
           "https://arxiv.org/abs/2612.01249"
         ],
         "source_comment": "A survey of code world models, covering architectures, capabilities, task-dependent design, and evaluation"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.82,
+        "reason": "直接讨论代码世界模型、物理仿真与生成视频耦合，属机器人世界模型与仿真范畴。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
@@ -3354,7 +3365,7 @@
     {
       "id": "arxiv:2612.00802",
       "title": "World Decision Model: Decision-Aware World Modeling for Reliable Long-Horizon Agents",
-      "title_zh": "",
+      "title_zh": "世界决策模型：面向可靠长程智能体的决策感知世界建模",
       "authors": [
         "Bo Shen",
         "Junjie Zhang",
@@ -3366,8 +3377,8 @@
       ],
       "affiliations": [],
       "abstract": "In long-horizon coding and computer-use workflows, actions that appear benign in isolation can combine across steps into data exposure or scope violations. Reviewing every action creates an approval bottleneck. We introduce the World Decision Model (WDM), an actor-independent runtime monitoring framework grounded in decision-aware world modeling. World represents task context as a Decision-Sufficient State (DSS) capturing decision-relevant entities, provenance, and authorization scope; Dynamics updates DSS and predicts candidate-action effects via parallel typed decision queries; and Decision evaluates the predicted state in a single behavioral-decision call. Across consecutive agent steps, Chain-of-Decision (CoD) propagates DSS and observed tool outcomes without requiring extra post-execution model calls. We train WDM-4B and WDM-27B via two-stage general decision training and step-level state-risk training on agent trajectories, and integrate them into an isolated sidecar scaffold supporting both offline trajectory-level audit and online pre-action step-level monitoring. Across four archived-trajectory benchmarks, WDM-27B leads all evaluated closed-source and open-weight baselines on all six macro-averaged metrics, achieving 91.03% AUROC and 73.81% TPR at FPR $\\le 5\\%$. Ablations and failure analysis show how monitoring depends on available environmental evidence and where missing information limits judgments from offline trajectories, motivating online evaluation with environment probing.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出WDM运行时监控框架，用决策充分状态表征任务上下文，通过类型化决策查询预测候选动作影响，并以链式决策跨步传播状态，实现离线轨迹审计与在线动作前监控。",
+      "contribution_zh": "构建动作无关的决策感知世界模型与链式决策机制，训练4B/27B监控模型，在智能体轨迹基准上提升风险检测表现。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00802",
@@ -3382,10 +3393,12 @@
         "updated_at": "2026-12-01T02:55:42Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "interactive_wm",
         "topics": [
-          "cs.AI",
-          "world model"
+          "智能体安全",
+          "运行时监控",
+          "世界模型",
+          "计算机使用智能体"
         ],
         "relevance_score": 6.25,
         "relevance_reasons": [
@@ -3403,12 +3416,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00802"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.9,
+        "reason": "面向编程与电脑操作智能体的运行时监控，非具身或机器人物理智能，超出收录范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00716",
       "title": "EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning",
-      "title_zh": "",
+      "title_zh": "EvoGauss：面向占用预测与规划的多模态结构化高斯演化世界模型",
       "authors": [
         "Kanglin Ning",
         "Xingtao Wang",
@@ -3419,8 +3440,8 @@
       ],
       "affiliations": [],
       "abstract": "Occupancy-based world models connect three-dimensional scene understanding with future prediction and planning for autonomous driving. Current methods have two limitations: limited perception quality leaves scene initialization incomplete, while the lack of explicit local rigidity constraints permits structural drift during prediction. We propose EvoGauss a multimodal structured Gaussian evolution world model that addresses scene initialization and predictive consistency within a unified framework. EvoGauss reuses semantic Gaussians and encoder features from camera--LiDAR perception, then recurrently evolves scene geometry and semantics together with ego-trajectory prediction. We further design a local consistency training objective that penalizes relative-distance changes within reliable source neighborhoods while allowing common translation and rotation. On Occ3D-nuScenes, EvoGauss achieves state-of-the-art performance among the compared sensor-input world models, with 33.54\\% mean mIoU and 57.38\\% mean IoU over 1/2/3\\,s under camera-mask evaluation at 9.21 FPS on a single RTX 4090.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "EvoGauss 复用相机-激光雷达感知的语义高斯与编码特征，循环演化场景几何与语义并同步预测自车轨迹，引入局部刚性一致性损失抑制结构漂移，在 Occ3D-nuScenes 上取得最优占用预测性能。",
+      "contribution_zh": "统一框架融合感知初始化与预测一致性；提出可靠邻域相对距离约束的局部一致性训练目标，允许整体平移旋转，实现 9.21 FPS 实时演化预测。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00716",
@@ -3435,11 +3456,13 @@
         "updated_at": "2026-12-01T01:55:28Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "interactive_wm",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models"
+          "occupancy forecasting",
+          "3D Gaussian world model",
+          "autonomous driving planning",
+          "multimodal perception",
+          "action-conditioned prediction"
         ],
         "relevance_score": 11.25,
         "relevance_reasons": [
@@ -3459,12 +3482,20 @@
           "https://arxiv.org/abs/2612.00716"
         ],
         "source_comment": "Under review in a computer vision conference"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.82,
+        "reason": "面向自动驾驶占用预测与规划的多模态高斯世界模型，属物理智能世界模型范畴",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00711",
       "title": "ReKAP: Residual Koopman Adaptation of Pretrained World Models",
-      "title_zh": "",
+      "title_zh": "ReKAP：预训练世界模型的残差Koopman自适应",
       "authors": [
         "Yinhong Qin",
         "Sriram S. K. S. Narayanan",
@@ -3473,8 +3504,8 @@
       ],
       "affiliations": [],
       "abstract": "A pretrained world model can become inaccurate when a robot changes policy, encounters new terrain, or carries an unknown load. Retraining the world model can be costly, raising two research questions: when is lightweight online correction sufficient to adapt a pretrained world model, and when does improved prediction translate into better robot performance? To explore these questions, we introduce a compact error-feedback predictor that is fitted by ridge regression and adapted using recursive least squares, with corrected states fed back into the model's recurrent history. Our experiments first evaluate the effectiveness of online correction for quadruped locomotion. On simulated ANYmal D and Unitree Go1, affine correction reduces the cumulative squared base-state error over 50-step forecasts by 62% and 49% respectively under a held-out policy. However, the benefits of correction are not universal. Under friction shifts, gains depend on the robot and prediction horizon; terrain changes can make correction harmful at longer horizons. Nonlinear polynomial, RBF, and Koopman-autoencoder dictionaries do not consistently improve on affine correction, whereas access to the world model's hidden state improves prediction. Beyond forecasting accuracy, we further investigate whether correction improves downstream planning and policy adaptation. In Franka FR3 planning, correction reduces the number of unsafe plans accepted under an unknown payload, with the greatest closed-loop benefits under compliant control or slower replanning. For policy adaptation, polynomial correction improves ANYmal return with a frozen model and 24-step imagination, but retraining or longer imagination reduces its additional benefit. These results identify useful operating conditions for online correction and distinguish improved forecasting from improved control.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出紧凑误差反馈预测器，用岭回归拟合、递归最小二乘在线更新，并将校正状态回灌世界模型循环历史；在四足运动、地形与摩擦变化、Franka规划与策略自适应中评估校正收益与失效条件。",
+      "contribution_zh": "给出轻量在线校正预训练世界模型的方法，并界定预测精度提升转化为控制收益的适用条件。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00711",
@@ -3491,11 +3522,11 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "cs.LG",
-          "world model",
-          "world models",
-          "robot"
+          "世界模型",
+          "在线自适应",
+          "模型基规划",
+          "四足运动",
+          "策略迁移"
         ],
         "relevance_score": 13.0,
         "relevance_reasons": [
@@ -3516,12 +3547,20 @@
           "https://arxiv.org/abs/2612.00711"
         ],
         "source_comment": "21 pages, 7 figures. Submitted to L4DC 2027"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.87,
+        "reason": "机器人预训练世界模型的在线残差校正，属世界模型与规划控制范畴",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00673",
       "title": "RONDO: Segment-Level Continuous Batching for Multi-Tenant Flow-VLA Serving",
-      "title_zh": "",
+      "title_zh": "RONDO：面向多租户Flow-VLA服务的分段级连续批处理",
       "authors": [
         "Jiahua Huang",
         "Weiwei Lin",
@@ -3532,8 +3571,8 @@
       ],
       "affiliations": [],
       "abstract": "Flow-based vision-language-action (VLA) models generate actions via iterative denoising. In multi-tenant serving, diverse robot tasks naturally require varying numbers of denoising steps. However, executing complete trajectories as indivisible units restricts batching efficiency across differing step counts, while per-step continuous batching incurs prohibitive kernel launch and scheduling overheads. We propose RONDO, a serving framework that partitions denoising trajectories into schedulable segments. Adapting resumable execution to Flow-VLAs, RONDO maintains persistent, zero-copy accelerator-resident states without host round-trips. By terminating segments at earliest request completion boundaries, RONDO balances high batch compute amortization against prompt action delivery to satisfy physical robot control cadences. Combined with dynamic remaining-work bucketing, RONDO eliminates segment fragmentation. Evaluated with $π_{0.5}$ on 8 Ascend 910C NPUs, RONDO reduces serving latency by up to 73.5% relative to Native. In real-time closed-loop fleet simulation with up to 48 concurrent robots, RONDO achieves up to 79.1% goal success rate and delivers up to 9.4x higher task completion over round-based baselines (over 15x over monolithic backends), sustaining robust action delivery at scale where baseline systems suffer catastrophic buffer starvation.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "把Flow-VLA的去噪轨迹切分为可调度分段，用加速器常驻零拷贝状态实现可恢复执行，并按剩余工作量动态分桶以减少碎片，在昇腾NPU上显著降低多机器人并发服务延迟并保证动作按时送达。",
+      "contribution_zh": "提出分段级连续批处理服务框架，在批计算摊销与机器人控制节拍间取得平衡，支持48台机器人闭环并发，延迟降低73.5%。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00673",
@@ -3550,10 +3589,10 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.DC",
-          "cs.RO",
-          "vision-language-action",
-          "robot"
+          "VLA服务系统",
+          "连续批处理",
+          "实时机器人控制",
+          "去噪推理加速"
         ],
         "relevance_score": 5.5,
         "relevance_reasons": [
@@ -3572,12 +3611,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00673"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.68,
+        "reason": "面向Flow-VLA多机器人实时推理服务的系统工作，直接支撑机器人动作生成与控制节拍。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00657",
       "title": "Reciprocal World-Action Pretraining for Action-Only Control Across Embodiments",
-      "title_zh": "",
+      "title_zh": "面向跨具身纯动作控制的互惠世界-动作预训练",
       "authors": [
         "Lixuan He",
         "Howard Ji",
@@ -3591,8 +3638,8 @@
       ],
       "affiliations": [],
       "abstract": "World Action Models (WAMs), which jointly predict future observations and robot actions, have emerged as a promising paradigm for generalist robot control. Their effectiveness is closely tied to how world and action predictions are coupled during pretraining. Existing WAMs condition one modality on the other, merge both into a shared token sequence, or use multi-stream joint attention between world, action, and text. However, these designs restrict information to one direction or let the high-dimensional world signal dominate the compact action signal. We introduce JAM (Joint World-Action Modeling), a WAM pretraining framework in which world and action streams exchange information through MM-DiT-style joint attention, while text conditions both streams. JAM further uses 2D Motion Tracks to provide an embodiment-agnostic image-space target that makes world-action correspondence explicit and extends supervision to action-free human videos. Pretrained primarily on action-labeled robot data, JAM scales consistently with compute and model capacity. Across six simulation benchmark families and real-world experiments, the same pretrained JAM model adapts to single-arm, bimanual, mobile, and humanoid embodiments. The benefit of coupling comes from pretraining, not from generating the future at test time: coupling in both directions improves closed-loop success over decoupled streams, whereas either direction alone does not, and without retraining the adapted weights act as an action-only policy that matches or exceeds joint sampling on humanoid and mobile manipulation. Clamping the world stream to an observed future yields an inverse-dynamics model whose advantage over the policy grows with pretraining.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出JAM框架，用联合注意力让世界与动作流双向交互，并以2D运动轨迹提供具身无关监督，同一预训练模型可适配单臂、双臂、移动与人形平台。",
+      "contribution_zh": "揭示世界-动作双向耦合的收益来自预训练而非测试时生成未来，改写权重即可作为纯动作策略。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00657",
@@ -3607,11 +3654,13 @@
         "updated_at": "2026-12-01T01:08:12Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "world action model",
-          "robot"
+          "世界动作模型",
+          "机器人预训练",
+          "跨具身控制",
+          "扩散Transformer",
+          "视觉语言动作模型"
         ],
         "relevance_score": 6.5,
         "relevance_reasons": [
@@ -3630,19 +3679,27 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00657"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.9,
+        "reason": "机器人世界-动作联合预训练，跨具身闭环控制，属物理智能核心范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00636",
       "title": "Physical AI through Touch: From Embodied Perception and Learning to Foundation and World Models for Robotic Manipulation",
-      "title_zh": "",
+      "title_zh": "通过触觉实现物理AI：从具身感知与学习到机器人操作的基础模型与世界模型",
       "authors": [
         "Mohsen Kaboli"
       ],
       "affiliations": [],
       "abstract": "Robotic manipulation requires the acquisition and regulation of physical interactions under uncertainty. This review develops an interaction-centric perspective on Physical AI in which tactile observations are generated by embodied actions, rather than treated as independent measurements of object identity. We connect contact mechanics and heterogeneous sensing with physical observability, interactive and predictive perception, sensorimotor learning, grasping, dexterous manipulation, foundation models and world models. We distinguish transferable representations from transferable policies, sensory forecasting from predictive physical reasoning, and sensor-instance transfer from cross-technology generalization. Optical tactile sensors provide rich local deformation measurements but do not universally satisfy the bandwidth, coverage, morphology and resource requirements of manipulation. We propose a multidimensional taxonomy and an evidence-oriented evaluation protocol for active physical inference, task performance, adaptation and deployment. The central objective is to enable embodied agents to deliberately acquire missing physical information, anticipate the consequences of candidate actions and regulate contact safely across objects, tasks and embodiments.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "以交互为中心综述触觉驱动的物理AI：连接接触力学与异构触觉传感、可观测性与预测感知、抓取与灵巧操作、基础模型与世界模型，并提出多维分类与面向主动物理推断的评测协议。",
+      "contribution_zh": "提出以触觉观测由具身动作生成的交互视角，区分可迁移表征与策略、感官预测与物理推理，并给出多维分类法和证据导向评测协议。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00636",
@@ -3657,13 +3714,14 @@
         "updated_at": "2026-12-01T00:51:37Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "active_inf",
         "topics": [
-          "cs.RO",
-          "world model",
-          "world models",
-          "physical ai",
-          "robot"
+          "触觉传感",
+          "机器人操作",
+          "具身感知",
+          "世界模型",
+          "主动物理推断",
+          "灵巧操作"
         ],
         "relevance_score": 19.38,
         "relevance_reasons": [
@@ -3684,12 +3742,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00636"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.88,
+        "reason": "触觉驱动的具身感知与操作综述，直接服务机器人物理智能，含世界模型与主动物理推断",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00552",
       "title": "Linearize the World: A Linear-Quadratic Control Framework for World Models",
-      "title_zh": "",
+      "title_zh": "线性化世界：世界模型的线性二次控制框架",
       "authors": [
         "Ziheng Cheng",
         "Xin Guo",
@@ -3698,8 +3764,8 @@
       ],
       "affiliations": [],
       "abstract": "World models enable image-goal control by predicting the effects of candidate actions. This paper introduces a Linear-Quadratic World Model (LQ-WM), which jointly learns a visual encoder and latent dynamics from RGB observations and executed actions. In LQ-WM, the latent dynamics is affine in the current physical action at each fixed history. In the training process, it combines multistep latent prediction, RGB reconstruction and prediction, and Gaussian regularization of the latent representations. At inference, it solves a model-based control problem to find successful executed actions. As the theoretical guarantee for LQ-WM, a universal approximation theorem is established.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出LQ-WM，联合学习视觉编码器与以动作为条件的仿射潜动力学，结合多步预测、RGB重建和高斯正则，并在推理时求解基于模型的控制以实现图像目标控制。",
+      "contribution_zh": "构建具理论保证的线性二次世界模型，将潜动力学对动作仿射化，并用于图像目标控制的模型预测控制。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00552",
@@ -3716,10 +3782,11 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "math.OC",
-          "cs.LG",
-          "world model",
-          "world models"
+          "world models",
+          "latent dynamics",
+          "action-conditioned prediction",
+          "model-based control",
+          "visual control"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -3738,12 +3805,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00552"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.9,
+        "reason": "面向图像目标控制的动作条件潜世界模型，直接服务机器人物理智能控制。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00519",
       "title": "MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering",
-      "title_zh": "",
+      "title_zh": "MIKU：通过检索增强流引导实现视觉-语言-动作模型的免训练适配",
       "authors": [
         "Kaneyoshi Hiratsuka",
         "Satoshi Yamamori",
@@ -3751,8 +3826,8 @@
       ],
       "affiliations": [],
       "abstract": "Vision-language-action (VLA) policies still fail under modest scene changes, yet a human who watches can often correct them on the spot; in flow-matching VLAs, the operator does so by writing a coarse direction into the sampling noise, without changing any weight. Such a correction acts only at the moment it is given, and keeping it requires fine-tuning, which delays every correction by a training run. We hypothesize that a human correction remains valid at states similar to the one where it was given, so that a robot can keep corrections as data rather than as weights and use each one from the moment it is given. Following this hypothesis, we present MIKU (Memorizing Interventions for Knowledge Utilization), a training-free method that stores each intervention as a pair of a latent key from the policy's own backbone and the operator's direction. Whenever the nearest stored key lies within the largest nearest-neighbor distance among the stored keys, MIKU writes that key's direction into the noise again. On six perturbed LIBERO-plus manipulation tasks, a single corrected episode raises the mean success rate on new initial states from 24\\% to 68\\% without a gradient step, matching fine-tuning with 5,000 steps on the same episode and fine-tuning with early stopping on five times as many episodes.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出免训练MIKU，将人类干预存为策略骨干潜键与操作方向，在相似状态检索并将方向写回流匹配采样噪声，实现VLA即时纠错。",
+      "contribution_zh": "将干预作为数据而非权重；用最近邻键阈值触发检索式流引导；单次纠错显著提升扰动LIBERO-plus任务成功率，无需梯度更新。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00519",
@@ -3769,9 +3844,11 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
           "vision-language-action",
-          "robot"
+          "robot-manipulation",
+          "retrieval-augmented-adaptation",
+          "flow-matching",
+          "human-intervention"
         ],
         "relevance_score": 6.75,
         "relevance_reasons": [
@@ -3790,12 +3867,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00519"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.97,
+        "reason": "面向VLA机器人操作，提出免训练干预检索与流引导，属具身智能范畴。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00517",
       "title": "AdjointMimic: Hybrid Physics-Neural Adjoints for Generalizable Musculoskeletal Motion Imitation",
-      "title_zh": "",
+      "title_zh": "AdjointMimic：面向可泛化肌肉骨骼运动模仿的混合物理-神经伴随方法",
       "authors": [
         "Pingchuan Ma",
         "Yifan Li",
@@ -3806,8 +3891,8 @@
       ],
       "affiliations": [],
       "abstract": "Musculoskeletal humanoids have many muscles actuating far fewer joints, resulting in a high-dimensional, underdetermined control problem that makes efficient and generalizable policy learning challenging. Learned world models enable efficient first-order optimization through differentiable dynamics predictions. However, forward-prediction training does not directly constrain their derivatives, and inaccurate gradients can limit generalization to unseen motions. Alternatively, differentiable simulators provide high-fidelity physics-based gradients and improve generalization, but their backward computation is expensive. To address both challenges, we propose AdjointMimic, a hybrid physics-neural adjoint method. We decompose the position Jacobian into an efficiently computable physical term and a configuration-dependent residual that dominates backward computation, approximating only the latter with a neural network. We retain simulator rollouts and combine the learned residual with physical derivatives for policy training. Since the residual contributes to the backward signal through its product with the incoming adjoint, we train it with an adjoint-weighted objective that directly penalizes errors in this contribution. Across two redundantly actuated musculoskeletal humanoid benchmarks, AdjointMimic improves motion generalization success rate by 159% over all baselines on average, while reducing training cost by 2.33 times and 1.56 times compared with differentiable simulation.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "针对肌肉骨骼人形机器人高维欠驱动控制，提出混合物理-神经伴随方法，将位置雅可比分解为可算物理项与神经残差，用伴随加权目标训练，提升未见运动泛化并降低训练成本。",
+      "contribution_zh": "提出混合物理-神经伴随梯度框架，仅学习高计算残差并用伴随加权目标约束其反向贡献，在肌肉骨骼人形基准上提升运动泛化并显著降低训练成本。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00517",
@@ -3822,11 +3907,13 @@
         "updated_at": "2026-11-30T23:09:16Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "phys_engine",
         "topics": [
-          "cs.RO",
-          "world model",
-          "world models"
+          "肌肉骨骼人形机器人",
+          "运动模仿",
+          "可微物理仿真",
+          "混合物理-神经建模",
+          "策略学习"
         ],
         "relevance_score": 10.0,
         "relevance_reasons": [
@@ -3845,19 +3932,27 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00517"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "机器人肌肉骨骼运动模仿与可微物理控制，直接服务具身智能。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00432",
       "title": "Tactile-Based Robotic Object Manipulation: From Contact Perception and Sensorimotor Learning to Embodied Tactile Intelligence",
-      "title_zh": "",
+      "title_zh": "基于触觉的机器人物体操作：从接触感知与感觉运动学习到具身触觉智能",
       "authors": [
         "Mohsen Kaboli"
       ],
       "affiliations": [],
       "abstract": "Robotic object manipulation in unstructured environments requires intelligent systems to perceive, interpret, and regulate physical interactions under uncertainty. Although significant advances in visual perception and robot learning have improved manipulation capabilities, vision alone cannot reliably characterize local contact conditions, friction, compliance, incipient slip, internal object dynamics, or physical interactions under occlusion. Tactile sensing provides complementary information that enables robots to infer object properties, estimate interaction states, adapt manipulation strategies, and anticipate the physical consequences of their actions. This review presents a unified perspective on tactile-based robotic object manipulation, encompassing tactile sensing technologies, contact representations, active and interactive perception, object property inference, grasp stabilization, dexterous manipulation, deformable and articulated object manipulation, and multimodal sensorimotor learning. Existing approaches are organized according to their functional roles within the perception-prediction-action loop, rather than solely according to sensing modalities or computational techniques. Particular attention is devoted to cross-modal learning, uncertainty-aware exploration, predictive contact modeling, tactile foundation models, and embodied world models.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "系统综述触觉机器人操作，围绕接触感知、物体属性推断、抓取稳定、灵巧操作与多模态感觉运动学习，按感知—预测—行动回路组织。",
+      "contribution_zh": "提出以感知—预测—行动回路统一触觉操作研究，并强调跨模态学习、预测接触建模、触觉基础模型与具身世界模型。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00432",
@@ -3872,12 +3967,13 @@
         "updated_at": "2026-11-30T22:04:43Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "world model",
-          "world models",
-          "robot"
+          "触觉感知",
+          "机器人操作",
+          "感觉运动学习",
+          "接触建模",
+          "具身世界模型"
         ],
         "relevance_score": 10.62,
         "relevance_reasons": [
@@ -3897,12 +3993,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00432"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.96,
+        "reason": "综述触觉机器人操作，直接服务具身智能与物理交互，应予收录。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00420",
       "title": "A Vision for Hierarchical World Models for City-Scale Intelligence",
-      "title_zh": "",
+      "title_zh": "面向城市级智能的分层世界模型愿景",
       "authors": [
         "Muhammad Shahbaz",
         "Fazle Rahat",
@@ -3911,8 +4015,8 @@
       ],
       "affiliations": [],
       "abstract": "Cities are observed through vehicle cameras, roadside sensors, aerial platforms, and mobility records, yet these diverse sources rarely provide a unified view of how local events influence the wider urban system. World models offer a promising approach by learning predictive representations of an environment to support future decisions. However, extending them from individual vehicles or scenes to an entire city requires more than increasing model size: observations, interactions, and decisions must be coordinated across different spatial and temporal scales. We propose a vision of hierarchical world models (HWMs), a framework that organizes specialized world models across local sites, districts, and city-wide systems. Each model in the hierarchy follows an encode-predict-utilize process at its own temporal scale, sharing compact predictive representations with higher levels while receiving broader context and decision objectives from above. The framework addresses latent alignment, temporal coordination, and the feasibility of higher-level decisions through predictive rollouts. Using an illustrative example of two intersections, we argue why accurate local predictions alone may be insufficient for coordinated decisions across the urban network. We further discuss some open problems in the realization of hierarchical world models. This is a vision paper that establishes a structured foundation for multimodal urban state representation and hierarchical decision-making, providing a concrete research scope toward city-scale intelligence.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出分层世界模型愿景，将局部、区域与城市级模型按不同时空尺度组织，共享预测表征并协调观测、交互与决策，讨论潜在对齐、时间协调及开放问题。",
+      "contribution_zh": "构建城市尺度多模态状态表征与分层决策框架，论证局部预测不足，提出跨尺度协调的研究范围。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00420",
@@ -3929,9 +4033,11 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models"
+          "分层世界模型",
+          "城市级智能",
+          "多模态感知",
+          "预测表征",
+          "分层决策"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -3950,20 +4056,28 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00420"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "manual",
+        "confidence": 0.62,
+        "reason": "主题为城市级分层世界模型，涉及车辆与路侧感知决策，但非明确机器人具身系统，需人工判定。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00389",
       "title": "iCub-LeRobot: A VR Teleoperation Framework for Scalable VLA Dataset Generation",
-      "title_zh": "",
+      "title_zh": "iCub-LeRobot：面向可扩展VLA数据集生成的VR遥操作框架",
       "authors": [
         "Miguel Rojas",
         "Mauricio Araya"
       ],
       "affiliations": [],
       "abstract": "The emergence of autonomous skills in humanoid robots requires a deep integration of multimodal sensory streams and motor control. We present iCub-LeRobot, an open-source framework designed to advance cognitive developmental robotics by bridging the iCub humanoid with the modern LeRobot ecosystem. While the architecture is designed to support MuJoCo, Gazebo, and real-world environments, we validate our pipeline through a single-arm proof-of-concept in MuJoCo. By providing a low-cost VR teleoperation interface, our system enables the generation of contact-rich, action-contingent datasets. The framework seamlessly captures proprioception, active gaze, and tactile feedback, formatting them directly for training state-of-the-art Vision-Language-Action (VLA) models. By acting as a bridge between human instructional scaffolding and foundation models, iCub-LeRobot provides the cognitive robotics community with the foundational tools to study sensorimotor learning and the future emergence of complex bimanual skills on the iCub robot.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出开源框架，将iCub人形机器人与LeRobot生态连接，通过低成本VR遥操作采集本体感知、主动注视和触觉等多模态数据，并格式化为VLA训练数据，在MuJoCo单臂场景验证。",
+      "contribution_zh": "构建VR遥操作数据采集管线，生成接触丰富、动作条件化的多模态机器人数据集，支撑VLA模型与传感器运动学习。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00389",
@@ -3980,11 +4094,11 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "cs.AI",
-          "vision-language-action",
-          "robotics",
-          "robot"
+          "机器人遥操作",
+          "VLA数据生成",
+          "人形机器人",
+          "多模态学习",
+          "MuJoCo仿真"
         ],
         "relevance_score": 6.62,
         "relevance_reasons": [
@@ -4005,12 +4119,20 @@
           "https://arxiv.org/abs/2612.00389"
         ],
         "source_comment": "6 pages, 3 figures. Accepted at IEEE ICDL 2026. Project website available at https://camada-utfsm.github.io/icub-lerobot/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.9,
+        "reason": "面向人形机器人VR遥操作与VLA数据生成，直接服务具身智能。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00270",
       "title": "WM-TRUST: Beyond Perceptual Fidelity, Auditing World Model Trustworthiness and Causal Consistency",
-      "title_zh": "",
+      "title_zh": "WM-TRUST：超越感知保真度，审计世界模型可信度与因果一致性",
       "authors": [
         "Tarık Buğra Akbaş",
         "Sude Önder",
@@ -4021,8 +4143,8 @@
       ],
       "affiliations": [],
       "abstract": "Existing works attempting to evaluate world model trustworthiness chiefly do so from a robustness perspective. Furthermore, they are evaluated almost exclusively using performance-measures such as perceptual or consistency-based qualities. In this work, we introduce WM-TRUST to (1) systematically evaluate world model trustworthiness across eight dimensions: appearance fidelity, motion fidelity, robustness, privacy, hallucination, error propagation, fairness, and causality. Our audit spans high-stakes domains, surgery, driving and robotics, as well as simulated environments, covering both video-generative and causal world models (CWMs). We (2) propose measures to evaluate world model trustworthiness appropriate to its task and (3) further propose two strategies to improve world model trustworthiness. Our results show that causal mechanisms can improve prediction accuracy, adherence to environmental dynamics, and robustness in some settings, maintaining 93% two-step prediction accuracy in GridWorld under both clean and adversarial inputs, compared to below 30% for non-causal baselines under clean inputs and as low as 3.7% under attack. We further demonstrate that input denoising recovers 5.8 of the 8.9 object-recall points an encoder attack removes from a driving world model, and that steering its activations cuts low-motion videos from 14.7% to 0.7%. These findings highlight critical gaps between WM capabilities, deployment contexts, and evaluation practices, which can lead to misleading assessments of trustworthiness. Despite their promise, CWMs and mitigation strategies remain limited by the disentanglement of environmental factors in latent representations, motivating modular causal decompositions and localized latent-space interventions. Code and project page: https://github.com/yagmurtrkmn/WM-Trust and https://sudeonder.github.io/wm-trust/",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出WM-TRUST，从外观保真、运动保真、鲁棒性、隐私、幻觉、错误传播、公平性与因果性八个维度审计视频生成与因果世界模型，覆盖手术、驾驶、机器人与仿真环境，并给出评测指标与两项改进策略。",
+      "contribution_zh": "构建八维世界模型可信度审计框架与配套度量，提出提升可信度的两种策略，揭示因果机制在预测精度与鲁棒性上的优势及潜在表示解耦的局限。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00270",
@@ -4037,14 +4159,13 @@
         "updated_at": "2026-11-30T19:45:48Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "causal",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models",
-          "robotics",
-          "robot",
-          "causal world model"
+          "世界模型评估",
+          "因果世界模型",
+          "可信度与鲁棒性",
+          "机器人",
+          "自动驾驶"
         ],
         "relevance_score": 17.75,
         "relevance_reasons": [
@@ -4067,12 +4188,20 @@
           "https://arxiv.org/abs/2612.00270"
         ],
         "source_comment": "57 pages, 8 figures, 32 tables. Project page: https://sudeonder.github.io/wm-trust/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.88,
+        "reason": "面向世界模型可信度与因果一致性审计，覆盖机器人与驾驶等物理智能场景，属收录范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00215",
       "title": "GRAVITY: Physically Grounded Audio-Visual Object Removal",
-      "title_zh": "",
+      "title_zh": "GRAVITY：物理落地的音视频物体移除",
       "authors": [
         "Zijun Cui",
         "Weiguo Pian",
@@ -4085,8 +4214,8 @@
       ],
       "affiliations": [],
       "abstract": "Removing an object from interactions changes the state of the world, and a different state leads to a different future: other objects could take new paths, contact new objects of different materials, and make new sounds. Recent video object removal methods begin to delete an object together with some of its effects: if a hand were deleted, the balloon it held would float up. However, these models fail when the removal leads to new contacts with different objects, and they do not generate the sounds of these new contacts. We introduce physically grounded audio-visual object removal, a new task that requires the edited audio and video to follow the causal consequences described in the removal instruction consistently with mechanics and acoustics. To observe how the same scene evolves from different world states, we simulate each scene with and without the target object in Isaac Sim and solve for the sound with modal synthesis and a GPU-accelerated wave solver. From these simulations, we build IsaacWave, the first dataset of its kind, with 49.6 hours of audio and video counterfactual pairs. We then train GRAVITY by fine-tuning a pretrained joint audio-video diffusion model (LTX-2.5) on IsaacWave and using two control branches to condition the model on a visual mask and an audio mask. On simulated scenes, given the same instructions, GRAVITY generates the new contacts and their sounds more faithfully than video removal, audio-visual editing, and cascaded methods, including those fine-tuned on IsaacWave. Trained only in simulation, GRAVITY generalizes what it learns to recordings of the real world. Removing an object is one of many ways to change the state of the world. We will release IsaacWave and we hope it will serve as a testbed for research on audio-visual world models.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "论文提出物理落地的音视频物体移除任务，用Isaac Sim与声学求解器构建IsaacWave反事实音视频数据集，并微调联合音视频扩散模型，使移除物体后产生符合力学与声学的新接触及声音。",
+      "contribution_zh": "构建IsaacWave音视频反事实数据集，提出带视觉/音频掩码控制的GRAVITY，实现物理一致的新接触与声音生成并迁移到真实录像。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00215",
@@ -4101,12 +4230,14 @@
         "updated_at": "2026-11-30T19:11:29Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.CV",
-          "cs.SD",
-          "world model",
-          "world models"
+          "音视频世界模型",
+          "物理仿真",
+          "反事实生成",
+          "物体移除",
+          "接触声合成",
+          "多模态扩散模型"
         ],
         "relevance_score": 10.0,
         "relevance_reasons": [
@@ -4126,12 +4257,20 @@
           "https://arxiv.org/abs/2612.00215"
         ],
         "source_comment": "Project page: https://zijuncui.com/GRAVITY/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "音视频反事实世界模型与物理仿真，直接服务物理智能。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00210",
       "title": "TracksTo4DGS: Feed-Forward 4D Gaussian Splatting from Dense Tracks",
-      "title_zh": "",
+      "title_zh": "TracksTo4DGS：基于密集轨迹的前馈4D高斯泼溅",
       "authors": [
         "Leo Segre",
         "Yoad Tewel",
@@ -4141,8 +4280,8 @@
       ],
       "affiliations": [],
       "abstract": "Rendering dynamic scenes from monocular video has attracted growing interest, driven by applications in AR/VR, egocentric perception, and embodied AI. The task is challenging, as it requires jointly recovering accurate geometry, motion, and appearance from a single moving viewpoint. Recently, pretrained foundation models for tracking and reconstruction have made remarkable progress on the first two, providing robust 3D geometry and dense correspondences across diverse environments. However, their outputs are point clouds, which lack the representation needed to render high-quality video. We present TracksTo4DGS, an architecture that closes this gap by decoupling scene geometry and motion from appearance. Rather than learning temporal dynamics from scratch through an ambiguous rendering loss, TracksTo4DGS leverages frozen foundation models to explicitly define the 3D trajectory of each Gaussian, while a dedicated Attribute Network learns only the remaining properties required for high-fidelity rendering. To make dense tracking data computationally tractable, a sparse bottleneck reasons over a compact set of representative trajectories before decoding attributes for the full dense set. By inheriting the robust geometry of these foundation models, TracksTo4DGS achieves strong zero-shot generalization. Trained exclusively with a rendering loss on fixed-length egocentric video, a single model improves average PSNR by 3.1dB over the strongest baseline across six diverse benchmarks, spanning egocentric, handheld, and object-centric captures, and seamlessly generalizes to unseen video lengths without per-dataset tuning.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "从单目视频重建动态场景并渲染新视角，利用冻结的跟踪与重建基础模型显式定义高斯基元轨迹，属性网络学习外观，实现零样本泛化。",
+      "contribution_zh": "解耦几何运动与外观，用密集轨迹驱动高斯，稀疏瓶颈处理稠密数据，提升零样本渲染质量。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00210",
@@ -4157,10 +4296,12 @@
         "updated_at": "2026-11-30T19:08:56Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "spatial",
         "topics": [
-          "cs.CV",
-          "embodied ai"
+          "动态场景重建",
+          "4D高斯泼溅",
+          "单目视频",
+          "零样本泛化"
         ],
         "relevance_score": 4.0,
         "relevance_reasons": [
@@ -4178,12 +4319,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00210"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.82,
+        "reason": "聚焦动态场景重建与渲染，未涉及机器人决策、动作条件预测或物理智能核心任务。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00190",
       "title": "Large Language and Vision-Language Models as World Models: A Survey",
-      "title_zh": "",
+      "title_zh": "大型语言与视觉语言模型作为世界模型：综述",
       "authors": [
         "Azmine Toushik Wasi",
         "Sadia Tasnim Meem",
@@ -4192,8 +4341,8 @@
       ],
       "affiliations": [],
       "abstract": "Recent advances have reframed Artificial Intelligence (AI) around world models, internal simulators that predict environmental dynamics and support general intelligence. This review surveys Large Language Models (LLMs) and Vision-Language Models (VLMs) not merely as text or vision processors, but as predictive systems capable of modeling state, causality, and dynamics. We organize the literature with a dual taxonomy: a theoretical taxonomy covering pixel-space generative simulators, latent-space predictive architectures, neuro-symbolic and code-coupled models, autoregressive foundation models, and hybrid mixtures of world models; and an application taxonomy covering autonomous driving, embodied robotics, interactive simulation and gaming, and social and agentic simulation. Synthesizing recent works, we conclude that although autoregressive transformers exhibit emergent topological and causal reasoning, robust physical world modeling requires moving beyond next-token prediction toward hybrid architectures that integrate generative diffusion models with symbolic grounding.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "综述将LLM与VLM视为可预测状态、因果与动态的世界模型，提出理论与应用双分类，覆盖具身机器人、自动驾驶、交互仿真等。",
+      "contribution_zh": "构建世界模型的理论与应用双分类体系，并指出稳健物理建模需融合扩散生成与符号 grounding 的混合架构。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00190",
@@ -4210,13 +4359,10 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.LG",
-          "cs.CL",
-          "cs.CV",
-          "world model",
           "world models",
-          "robotics",
-          "robot"
+          "embodied robotics",
+          "vision-language models",
+          "survey"
         ],
         "relevance_score": 14.0,
         "relevance_reasons": [
@@ -4238,12 +4384,20 @@
           "https://arxiv.org/abs/2612.00190"
         ],
         "source_comment": "Accepted to AACL-IJCNLP 2026 (Findings): https://aclanthology.org/2026.findings-aacl.80/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.72,
+        "reason": "综述将LLM/VLM作为世界模型，涵盖具身机器人与物理动力学，直接相关。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2612.00140",
       "title": "World Turing Machine: Learning Read-Write Memory for 3D Worlds",
-      "title_zh": "",
+      "title_zh": "世界图灵机：学习面向3D世界的读写记忆",
       "authors": [
         "Mingrui Wu",
         "Zhaozhi Wang",
@@ -4254,8 +4408,8 @@
       ],
       "affiliations": [],
       "abstract": "Spatial world modeling requires collecting evidence across viewpoints and maintaining it in a persistent state for predictions at unobserved views. However, organizing and accessing such accumulated information over time remains a central challenge. In this study, we introduce the World Turing Machine (WTM), which addresses this through learned read-write computation over an Address-Content memory. This memory evolves with observations, while the learned read-write operations remain fixed at inference. Before each write, the Reader predicts incoming visual features from the current memory and the condition. The Writer reuses the Reader's access weights to correct Content with prediction residuals and update Address with observation-derived geometric evidence. Local and global predictive objectives train acquisition, retention, and inference across viewpoints without directly supervising memory. The same Reader supports forward prediction at unvisited poses and inverse pose matching against target-frame features, without an additional localization head. On ScanNet, WTM outperforms evaluated novel-view synthesis and feed-forward 3D reconstruction baselines in held-out feature prediction. With a simple search over candidate poses, WTM achieves 68.5% success on ViewSuite tasks without task-specific policy training, surpassing ViewAgent by 15.9 percentage points, with lower computation and latency. Analyses reveal emergent spatial organization during online memory formation and show that the learned read-write mechanism generalizes across 3D environments. Project page: https://mingrui-wu.github.io/worldtm/",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出世界图灵机WTM，用可学习读写操作维护地址-内容记忆，跨视角积累证据并预测未观测视角特征，在ScanNet和ViewSuite上验证空间记忆与位姿匹配。",
+      "contribution_zh": "设计可学习读写3D世界记忆，通过预测残差更新内容与几何地址，统一前向视角预测和逆位姿匹配。",
       "source": {
         "kind": "arxiv",
         "external_id": "2612.00140",
@@ -4270,11 +4424,13 @@
         "updated_at": "2026-11-30T19:00:17Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "spatial",
         "topics": [
-          "cs.CV",
-          "world model",
-          "3d world"
+          "空间世界模型",
+          "3D记忆",
+          "新视角预测",
+          "位姿匹配",
+          "具身智能"
         ],
         "relevance_score": 8.75,
         "relevance_reasons": [
@@ -4293,6 +4449,14 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2612.00140"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.86,
+        "reason": "提出3D世界读写记忆，面向空间世界建模与视角预测，属物理智能空间推理范畴。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
@@ -7639,7 +7803,7 @@
     {
       "id": "arxiv:2611.40749",
       "title": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
-      "title_zh": "",
+      "title_zh": "Code2RSI：面向真实到仿真代码世界模型的递归自我改进",
       "authors": [
         "Jingyu Hu",
         "Haoxuan Cao",
@@ -7649,8 +7813,8 @@
       ],
       "affiliations": [],
       "abstract": "Generative models have shown promise in constructing interactive world. However, these worlds can appear visually plausible and exhibit desired outcomes without faithfully modeling the underlying physical interactions that produce them. This gap between visual plausibility and satisfaction of task requirements remains a challenge for reliable Real-to-Sim. We present Code2RSI, an agentic framework that structures world construction around task-specific agent harnesses, each connecting world programs with domain-specific tools, observations and feedback. Code2RSI enables recursive self-improvement by distinguishing immediate repairs to individual worlds from persistent updates to reusable construction skills and harness routines. We evaluate the framework on dynamic scene reconstruction and robotic interaction. Code2RSI improves reconstruction quality and task performance in these settings. Additional experiments on text-conditioned scene generation and task-driven game construction demonstrate its applicability beyond Real-to-Sim. These findings highlight the potential of execution-driven recursive self-improvement for reliable world construction.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出Code2RSI智能体框架，将世界构建围绕任务专用工具与反馈组织，区分即时修复与可复用技能更新，实现递归自我改进，并在动态场景重建与机器人交互中验证。",
+      "contribution_zh": "以执行驱动递归自我改进构建Real-to-Sim代码世界模型，提升重建质量与机器人任务表现。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40749",
@@ -7665,12 +7829,13 @@
         "updated_at": "2026-11-30T09:19:33Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models",
-          "robot"
+          "Real-to-Sim",
+          "代码世界模型",
+          "机器人交互",
+          "递归自我改进",
+          "智能体框架"
         ],
         "relevance_score": 13.0,
         "relevance_reasons": [
@@ -7691,12 +7856,20 @@
           "https://arxiv.org/abs/2611.40749"
         ],
         "source_comment": "Code: https://github.com/AIGeeksGroup/Code2RSI, Website: https://aigeeksgroup.github.io/Code2RSI"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.87,
+        "reason": "聚焦Real-to-Sim代码世界模型与机器人交互，属仿真与物理智能范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40705",
       "title": "VLA$^3$: Towards Native Spatial Super-Sensing in Vision Language Action Model",
-      "title_zh": "",
+      "title_zh": "VLA$^3$：面向视觉语言动作模型的原生空间超感知",
       "authors": [
         "Ziyang Liu",
         "Jamie Tang",
@@ -7714,8 +7887,8 @@
       ],
       "affiliations": [],
       "abstract": "Built upon remarkable advances in large language models (LLM) and vision-language models (VLM), vision-language-action (VLA) models have emerged as a central research paradigm, inheriting extensive visual-language knowledge to enhance robotic generalization. However, their reliance on pure 2D data inherently constrains spatial reasoning for the 3D physical world, leading to insufficient spatial understanding that hinders dexterous fine-grained manipulation in complex environments. Existing solutions (using raw 3D data, auxiliary geometric models, or text-based 3D reasoning data) remain constrained by data scarcity, architectural and feature misalignment, or limited transfer to real-world interaction. In this work, we present VLA$^3$, a minimally invasive VLA model that achieves native spatial supersensing. Departing from intricate architectural engineering with dedicated designs, we unlock the inherent geometric potential of a standard mixture-of-transformer VLA backbone via lightweight extensions: an understanding expert for unified multimodal perception and geometric reasoning, and an action expert for continuous robot manipulation. The model is jointly optimized under a unified single-stage multi-task paradigm with three complementary objectives: multimodal semantic understanding, metric-space dense geometric reconstruction, and continuous robotic action generation. Comprehensive experiments across three core dimensions validate the effectiveness of VLA$^3$: it obtains competitive dense reconstruction results compared to specialized geometric models, and delivers notable improvements in real-robot manipulation success rates over VLA baselines, while retaining strong general multimodal reasoning capabilities.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "针对VLA模型受限于二维数据、三维空间理解不足的问题，提出VLA$^3$，通过轻量扩展统一多模态感知、几何推理与连续动作生成，在稠密重建和真实机器人操作上验证有效性。",
+      "contribution_zh": "以最小架构改动释放标准VLA骨干的几何潜力，联合优化语义理解、度量空间稠密重建与连续动作生成，实现原生空间超感知。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40705",
@@ -7730,13 +7903,13 @@
         "updated_at": "2026-11-30T08:51:56Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "spatial",
         "topics": [
-          "cs.CV",
-          "cs.AI",
-          "vision-language-action",
-          "vision language action",
-          "robot"
+          "视觉语言动作模型",
+          "空间推理",
+          "机器人操作",
+          "三维重建",
+          "具身智能"
         ],
         "relevance_score": 11.75,
         "relevance_reasons": [
@@ -7756,12 +7929,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40705"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "VLA模型直接服务机器人操作与三维空间推理，属具身智能核心范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40667",
       "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
-      "title_zh": "",
+      "title_zh": "加速扩散与流匹配模型推理：从采样到系统执行的跨任务综述",
       "authors": [
         "Huanlin Gao",
         "Yantao Li",
@@ -7774,8 +7955,8 @@
       ],
       "affiliations": [],
       "abstract": "Diffusion and flow-matching models generate images, video, audio, 3D content, world models, and text, but iterative inference is costly. Fewer model evaluations or sparser attention often yield smaller end-to-end gains than their computational savings suggest, and methods that work well in one task may transfer poorly to another. This survey reviews over 300 methods and organizes acceleration for continuous models into five categories: sampling and trajectory optimization, efficient attention and sparsity, caching and computation reuse, model compression and low-precision computation, and system optimization and parallel execution. We examine how these methods reduce model evaluations, per-step computation, memory traffic, communication, and scheduling overhead, and assess their adaptation requirements and trade-offs among quality, latency, and memory. We extend the analysis to diffusion language models (dLLMs), where bidirectional attention allows committed token representations to evolve across rounds, and review parallel commitment, selective state reuse, speculative verification, and specialized serving. Across tasks, structural dependencies determine which approximations preserve properties such as temporal coherence in video and geometric fidelity in 3D. The pipeline's critical path, including decoding and communication, determines realized speedups. Reliable evaluation therefore requires explicit baselines, matched workloads, clear timing boundaries, and task-specific quality criteria. We also examine how errors interact when optimizations are combined and identify open challenges in joint computation allocation, cross-task transfer, hardware-aware serving, and reliable parallel progress for long-horizon, real-time, and multimodal generation.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "综述300余种扩散与流匹配模型推理加速方法，涵盖采样、注意力、缓存、压缩和系统执行，并延伸至扩散语言模型。",
+      "contribution_zh": "系统梳理连续生成模型加速的分类、权衡与评测规范，强调结构依赖和流水线关键路径。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40667",
@@ -7790,11 +7971,13 @@
         "updated_at": "2026-11-30T08:27:42Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.AI",
-          "world model",
-          "world models"
+          "扩散模型加速",
+          "流匹配",
+          "推理优化",
+          "世界模型",
+          "扩散语言模型"
         ],
         "relevance_score": 10.0,
         "relevance_reasons": [
@@ -7813,12 +7996,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40667"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.86,
+        "reason": "通用生成模型加速综述，未聚焦机器人或具身智能，超出收录范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40621",
       "title": "ActTrail: Action-Faithful Video World Modeling with Predicted Point Trajectories",
-      "title_zh": "",
+      "title_zh": "ActTrail：基于预测点轨迹的动作忠实视频世界建模",
       "authors": [
         "Ao Tian",
         "Yibo Qiu",
@@ -7827,8 +8018,8 @@
       ],
       "affiliations": [],
       "abstract": "Video world models enable robots to anticipate action consequences, yet visually realistic predictions can still depict motion that differs from actual execution. We introduce ActTrail, which predicts cumulative 2D displacements for a dense set of initial-frame points from an initial RGB image and an action sequence. This translates low-dimensional robot controls into explicit multi-step motion guidance for video generation. Point tracks and adjacent-frame optical flow extracted from training videos provide complementary supervision for cumulative displacement and stepwise motion, respectively. A trajectory fusion module aggregates visual features along predicted paths, writes per-step updates back to their spatial locations, and merges them within the latent time slots of a video diffusion transformer, preserving action-step motion guidance under temporal compression. Experiments on BridgeData V2 and LIBERO demonstrate improved motion fidelity and visual quality in dynamic regions, including a 42.4% reduction in mean cumulative displacement error on BridgeData V2 relative to DreamDojo. Across 52 real-robot trials, human success/failure judgments based on ActTrail's predicted videos agree with recorded execution outcomes in 94.2% of cases, compared with 82.7% for DreamDojo.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "ActTrail 从初始图像与动作序列预测稠密点的累积二维位移，将低维机器人控制转化为多步运动引导以生成视频，在 BridgeData V2、LIBERO 和真机试验中提升运动保真度与执行一致性。",
+      "contribution_zh": "提出以预测点轨迹显式引导动作的视频世界模型，结合点跟踪与光流监督及轨迹融合模块，提升动作一致性与动态区域生成质量。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40621",
@@ -7843,13 +8034,13 @@
         "updated_at": "2026-11-30T07:50:00Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models",
-          "robot",
-          "video generation"
+          "视频世界模型",
+          "动作条件预测",
+          "点轨迹",
+          "机器人操作",
+          "扩散Transformer"
         ],
         "relevance_score": 13.75,
         "relevance_reasons": [
@@ -7871,12 +8062,20 @@
           "https://arxiv.org/abs/2611.40621"
         ],
         "source_comment": "19 pages including supplementary material, 8 figures, and 1 supplementary video. Ao Tian and Yibo Qiu share first authorship. Mingzhai Sun is the corresponding author"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "面向机器人动作条件的视频世界模型，以显式点轨迹约束生成，属具身预测仿真范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40617",
       "title": "Gravis: Embodied-Native Pretraining for Generalizable World Action Models",
-      "title_zh": "",
+      "title_zh": "Gravis：面向可泛化世界动作模型的具身原生预训练",
       "authors": [
         "Shuhe Huang",
         "Hengkai Tan",
@@ -7894,8 +8093,8 @@
       ],
       "affiliations": [],
       "abstract": "Building embodied-native foundation models requires learning both physical dynamics and executable behavior. However, general-purpose video pretraining prioritizes content generation over embodied interaction, while heterogeneous embodiments, action spaces, and camera configurations complicate joint embodied learning. To address these challenges, we introduce Gravis, a two-stage embodied-native pretraining framework that learns visual interaction priors from curated real-world videos and grounds them in executable actions through unified learning from aligned heterogeneous embodied experience. First, we train Gravis-Video from scratch on real-world videos curated for physical continuity and enriched with robot manipulation and egocentric human interactions. We then construct Gravis-WAM and align heterogeneous human and robot data through native multi-view modeling, unified action representations, and explicit embodiment conditioning, retaining the spatial and embodiment-specific context needed for embodied understanding and behavior learning. Gravis-Video achieves the highest mean embodiment consistency on our benchmark and outperforms the evaluated open-weight generators in physical and embodiment consistency, supporting the acquisition of strong embodied priors through embodied-native pretraining. Gravis-WAM demonstrates strong simulated control, direct real-world deployment, and effective real-world multi-task adaptation. Together, these results support learning embodied visual priors and aligning heterogeneous experience as complementary foundations for generalizable robot behavior.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出两阶段具身原生预训练框架Gravis：先从真实视频学习物理交互先验，再通过对齐异构人机数据构建世界动作模型，支持仿真控制、真实部署与多任务适应。",
+      "contribution_zh": "构建视频预训练与异构具身数据对齐的两阶段框架，学习可执行的世界动作模型，提升物理一致性、仿真控制和真实机器人部署。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40617",
@@ -7910,12 +8109,13 @@
         "updated_at": "2026-11-30T07:46:06Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "cs.AI",
-          "world action model",
-          "robot"
+          "具身智能",
+          "世界动作模型",
+          "机器人预训练",
+          "视觉-动作学习",
+          "异构具身数据"
         ],
         "relevance_score": 8.0,
         "relevance_reasons": [
@@ -7934,12 +8134,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40617"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "聚焦具身原生预训练与世界动作模型，直接服务机器人行为学习与控制，符合收录范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40608",
       "title": "SupplyChain-JEPA: Pretraining a Predictive World Model for Supply Chain Operations",
-      "title_zh": "",
+      "title_zh": "SupplyChain-JEPA：面向供应链运营的预测世界模型",
       "authors": [
         "Haoting Zhang",
         "Yunduan Lin",
@@ -7949,8 +8157,8 @@
       ],
       "affiliations": [],
       "abstract": "Supply chain decisions depend on operating conditions that records show in part. Stockouts censor demand, tracking reports arrive late, and order logs record the plan that was executed. Within a specific application, recovering the missing information is costly, and logs do not contain the outcomes of actions that were not taken. Other processes and simulators often record what a specific application hides. Combining these sources calls for one model. We propose SupplyChain-JEPA, a predictive world model pretrained on operational datasets and simulators. A common record format, which uses concepts from operations management, stores each value with its observation status and the time it became available. Following the joint-embedding predictive architecture, the State component learns to predict withheld current and future information under masks that follow real information gaps. The Dynamics component learns from paired simulator branches how the state changes under a candidate order. We apply our trained SupplyChain-JEPA model to three decisions: demand recovery under stockouts, early ranking of shipment risk, and replenishment-plan choice. Pretraining excludes the data of these decisions. On each decision, our system performs better than a conventional baseline.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出面向供应链运营的预测世界模型，用统一记录格式整合运营数据与模拟器，基于JEPA学习状态与动作动态，并用于缺货需求恢复、运输风险排序和补货方案选择。",
+      "contribution_zh": "构建供应链运营的统一数据表示与JEPA预训练框架，并验证其在需求恢复、风险排序和补货决策上的收益。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40608",
@@ -7967,11 +8175,10 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.AI",
-          "cs.LG",
-          "math.OC",
-          "world model",
-          "jepa"
+          "供应链运营",
+          "世界模型",
+          "JEPA",
+          "决策支持"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -7991,12 +8198,20 @@
           "https://arxiv.org/abs/2611.40608"
         ],
         "source_comment": "6 pages, 2 figures, 3 tables. Code: https://github.com/htizhang/SupplyChain-JEPA. Model weights: https://huggingface.co/htizhang/SupplyChain-JEPA"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.96,
+        "reason": "供应链运营预测模型，与机器人或物理智能无直接关系，超出收录范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40607",
       "title": "Understanding the Impact of Tolerance Threshold in Automated GPU Kernel Optimization",
-      "title_zh": "",
+      "title_zh": "理解容差阈值对自动化GPU内核优化的影响",
       "authors": [
         "Zirui Wang",
         "Yunbo Ni",
@@ -8006,8 +8221,8 @@
       ],
       "affiliations": [],
       "abstract": "GPU kernel optimization is increasingly driven by standardized benchmarks and autonomous kernel agents. To assess correctness, these benchmarks and agents commonly use differential testing, accepting an optimized kernel when its outputs remain within a predefined tolerance threshold of the reference outputs. However, how discrepancies accepted by these tests affect model behavior during inference remains poorly understood. In this paper, we investigate this question through real kernel replacements and controlled perturbations. We first integrate 1,160 published optimized kernel implementations from CUDA-L1 and the KernelBench leaderboard into 13 real-world models across three numerical precisions. Across 2,739 replacement evaluations, 55.28% produce at least one output change. Although accuracy changes are usually small, 11 evaluations incur accuracy drops greater than 50%. In the most severe case, Gemma-4-E4B's accuracy on MMLU falls from 67.0% to 5.5%. We then conduct 6,928 controlled perturbation evaluations to examine how numerical discrepancies affect model behavior. The effects depend on numerical precision, operator, and dataset. For Gemma-4-12B on MMLU in FP16, perturbations of the same magnitude change outputs for 73.6% of model inputs when applied to post_attention_rmsnorm, but cause no output changes when applied to lm_head. Our findings show that passing kernel-level tests does not prevent substantial and varied changes in model behavior. We hope our research findings can inspire the community to further explore correctness criteria in future kernel benchmarks and optimization agents.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "将1160个优化GPU内核替换进13个真实模型，进行2739次替换与6928次扰动实验，发现内核级容差测试通过仍可能导致模型精度大幅波动。",
+      "contribution_zh": "量化内核级差异测试的容差阈值对下游模型行为的影响，指出当前正确性判据不足，属通用计算与评测研究。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40607",
@@ -8022,13 +8237,12 @@
         "updated_at": "2026-11-30T07:33:11Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "phys_engine",
         "topics": [
-          "cs.LG",
-          "cs.DC",
-          "cs.SE",
-          "world model",
-          "world models"
+          "GPU内核优化",
+          "数值容差",
+          "模型评测",
+          "基准测试"
         ],
         "relevance_score": 10.0,
         "relevance_reasons": [
@@ -8048,12 +8262,20 @@
           "https://arxiv.org/abs/2611.40607"
         ],
         "source_comment": "19 pages, 10 figures, including appendix"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.95,
+        "reason": "研究GPU内核容差对通用模型推理评测的影响，与机器人或物理智能无直接关系",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40563",
       "title": "CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation",
-      "title_zh": "",
+      "title_zh": "CaAP：以代码作为自适应策略的冷启动机器人操作",
       "authors": [
         "Pianran Huang",
         "Ziyi Liu",
@@ -8066,8 +8288,8 @@
       ],
       "affiliations": [],
       "abstract": "Code-as-policy methods enable robot manipulation without task-specific training, but they often achieve low zero-shot success and require extensive interaction to adapt to new tasks. We present CaAP, a framework that improves both zero-shot performance and few-trial adaptation efficiency. Within a trial, Self-Adaptive Process Monitoring lets the agent specify when and how to observe execution, while Heritable Handoff deliberately suspends the program when its assumptions no longer hold, preserving the scene and program state for subsequent recovery. Across trials, LoreCraft consolidates successes and failures into declarative lessons and reusable executable tools, enabling subsequent attempts to build on prior experience. On LIBERO-PRO, CaAP achieves 53.9% average zero-shot success, about three times that of the strongest code-based baseline, CaP-Agent0 (18.0%), and 10.3 percentage points above the strongest evaluated vision-language-action baseline. After 15 online adaptation trials per task, validation-based program selection raises the average success rate to 73.1%. This exceeds the 61.7% reported by ASPIRE with Opus 4.6 while using about one-sixth of its rollouts and one-tenth of its cost. Experiments on a real bimanual mobile manipulator further demonstrate the applicability of CaAP to physical robot manipulation.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "CaAP 是代码即策略框架：试内自适应监控执行并按需暂停保留状态，跨试次用 LoreCraft 把成败沉淀为可复用教训与工具；LIBERO-PRO 零样本成功率 53.9%，15 次自适应后达 73.1%。",
+      "contribution_zh": "提出自适应过程监控、可继承交接与 LoreCraft 经验沉淀机制，大幅提升代码策略的零样本成功率与少次自适应效率，并在真实双臂移动机器人上验证。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40563",
@@ -8084,9 +8306,11 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "vision-language-action",
-          "robot"
+          "机器人操作",
+          "代码即策略",
+          "零样本泛化",
+          "在线自适应",
+          "具身智能"
         ],
         "relevance_score": 5.62,
         "relevance_reasons": [
@@ -8105,12 +8329,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40563"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.88,
+        "reason": "代码即策略用于机器人操作，含真机双臂移动平台验证，直接服务物理智能",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40560",
       "title": "StarCore: The Model that Dreams the Cybersecurity World",
-      "title_zh": "",
+      "title_zh": "StarCore：构想网络安全世界的模型",
       "authors": [
         "StarCore Team",
         "Tianyu Cui",
@@ -8129,8 +8361,8 @@
       ],
       "affiliations": [],
       "abstract": "We present StarCore, a next-generation world model designed to extend the world-model paradigm to cybersecurity. Building upon the capabilities of learning multimedia data in the system world, including code, commands, traffic, and agent traces, StarCore adopts the technique of system state chain learning to significantly improve the performance of understanding and analyzing the dynamic data streams behind diverse network systems. To advance the model in dynamic systems, we implement a new state-chain learning framework for system data that models system states with diverse benign and malicious behaviors and introduces three state-chain supervised fine-tuning tasks for system-world understanding. Furthermore, we propose a novel RL framework based on GRPO algorithms with state-chain rewards that further improves the quality of understanding system state chains and reasoning for security analysis. Through these innovations, StarCore achieves state-of-the-art performance on state chain completion, prediction, and security analysis tasks. Most critically, StarCore demonstrates unprecedented capability in understanding dynamic real-world system information streams, surpassing traditional foundation models that rely on simple QA reasoning for cybersecurity. Code, models, and more information are available at https://github.com/metaordo/StarCore.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出面向网络安全的下一代世界模型，学习代码、命令、流量与智能体轨迹，采用系统状态链学习和GRPO状态链奖励，提升状态链补全、预测与安全分析。",
+      "contribution_zh": "将世界模型范式扩展至网络安全，提出系统状态链学习框架与基于GRPO的状态链奖励强化学习，提升动态系统流理解与安全分析。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40560",
@@ -8145,11 +8377,12 @@
         "updated_at": "2026-11-30T06:41:09Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "causal",
         "topics": [
-          "cs.CR",
-          "cs.AI",
-          "world model"
+          "cybersecurity",
+          "world model",
+          "system state chain",
+          "reinforcement learning"
         ],
         "relevance_score": 5.0,
         "relevance_reasons": [
@@ -8167,12 +8400,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40560"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.98,
+        "reason": "面向网络安全，非机器人或物理智能，超出收录范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40544",
       "title": "Acting on Recorded Events: Agentic Viewpoint Authoring via Dynamic Target Grounding and Correction",
-      "title_zh": "",
+      "title_zh": "基于录制事件行动：通过动态目标定位与校正的智能视角创作",
       "authors": [
         "Longjun Luo",
         "Weilong Yan",
@@ -8184,8 +8425,8 @@
       ],
       "affiliations": [],
       "abstract": "4D world models can synthesize new views of the same event along a specified camera trajectory. Choosing that trajectory from a filming instruction requires understanding what the viewer should see and when it matters. We study intent-driven viewpoint authoring, in which users take a monocular recording and a filming instruction as input and produce a camera trajectory with a new video of the same event. In our pipeline, an agent grounds each stage of the instruction in dynamic targets tracked through the recording. At each key moment, it specifies what the camera should follow and where it should aim, then inspects candidate views to select a composition. After a compiler connects the selected views, a geometric reviewer projects the same targets through the camera sequence to identify where framing breaks between key moments. When the observations support a correction, the system adjusts the camera controls and rechecks the trajectory before synthesis. What's more, we introduce 4D-FilmIntent, a benchmark of 160 videos with a corresponding explicit filming-intent task for each scene, with evaluation centered on task fulfillment and synthesized video quality. Experiments show that our method fulfills filming intent much better than the evaluated baselines while maintaining competitive video quality.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "研究从单目视频和拍摄指令生成相机轨迹的意图驱动视角创作，利用智能体定位动态目标、检查候选视角并校正构图，提出4D-FilmIntent基准。",
+      "contribution_zh": "提出动态目标定位与几何校正的视角创作流程，并构建160个视频的拍摄意图基准。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40544",
@@ -8200,11 +8441,12 @@
         "updated_at": "2026-11-30T06:27:54Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models"
+          "4D世界模型",
+          "视角创作",
+          "相机轨迹",
+          "视频合成"
         ],
         "relevance_score": 10.0,
         "relevance_reasons": [
@@ -8223,12 +8465,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40544"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.9,
+        "reason": "面向视频拍摄与4D视角合成，非机器人或具身智能，超出收录范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40543",
       "title": "LiND-JEPA: Structured Linear-Nonlinear Dynamics for Latent World Models",
-      "title_zh": "",
+      "title_zh": "LiND-JEPA：面向潜世界模型的结构化线性-非线性动力学",
       "authors": [
         "Hongxu Shen",
         "Xiaoyu Liu",
@@ -8241,8 +8491,8 @@
       ],
       "affiliations": [],
       "abstract": "Joint-embedding predictive architectures (JEPAs) provide a framework for learning world models and planning from visual observations in the learned latent space. A key design choice is how to structure latent representations and model their temporal evolution during predictive rollouts. In this work, we introduce LiND-JEPA, which partitions the latent space into two jointly learned subspaces with Linear and Nonlinear Dynamics. An action-conditioned linear map predicts the evolution of one subspace, while a causal Transformer models history-dependent dynamics in the other. The two branches are trained jointly with a prediction loss and subspace-specific regularization to discourage representation collapse and reduce redundancy in the linear coordinates. Experiments on four image-goal control environments show higher average planning success than the evaluated baselines, particularly for distant goals. Ablation studies support the contributions of the predictive structure and subspace-specific regularization. The source code is available at https://github.com/shenhongxu123/LiND-JEPA.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出将潜空间分为线性与非线性动力学子空间，用动作条件线性映射和因果Transformer联合建模，提升视觉目标控制中的规划成功率，尤其远距离目标。",
+      "contribution_zh": "设计线性/非线性双分支潜动力学结构及子空间正则，减少表征坍塌与冗余，增强基于JEPA的世界模型规划性能。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40543",
@@ -8257,13 +8507,13 @@
         "updated_at": "2026-11-30T06:26:46Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "jepa",
         "topics": [
-          "cs.LG",
-          "world model",
-          "world models",
-          "jepa",
-          "action-conditioned"
+          "JEPA",
+          "潜世界模型",
+          "动作条件动力学",
+          "视觉目标规划",
+          "机器人学习"
         ],
         "relevance_score": 21.75,
         "relevance_reasons": [
@@ -8284,12 +8534,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40543"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "与JEPA潜世界模型、动作条件动力学和规划直接相关。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40523",
       "title": "SCAPE: Condition-Checked Story Graphs for Interactive Video World Models",
-      "title_zh": "",
+      "title_zh": "SCAPE：面向交互式视频世界模型的条件校验故事图",
       "authors": [
         "Chanyeong Lim",
         "Sumin Lee",
@@ -8299,8 +8557,8 @@
       ],
       "affiliations": [],
       "abstract": "Interactive video world models generate explorable scenes under real-time camera and text control. Following an authored story in these worlds requires control over which scene comes next and when the transition occurs. We present SCAPE, which guides an interactive video world through an authored story using a story graph and visual condition checks. From a short story text, SCAPE generates the graph, staged cue prompts, and scene key images. Its controller allows only the current scene's outgoing edges, stages cues to bring a transition landmark into view, and changes scene only after a separate decision model checks that the player has reached the landmark in the generated frames. At a branch, the model first identifies which landmark the player is approaching. Three independent models judge blinded frames across 47 generated worlds. On 32 linear worlds, SCAPE completes grounded transitions on 79% of 130 planned transitions, vs. 62% for a timer and 48% for a vision-language director alone, while leaving 17 planned transitions incomplete. Relative to the timer, premature transition share is lower by 31 percentage points (p = 2*10^-5). On 15 branching worlds, SCAPE takes the player's branch at its landmark in 21 of 30 sessions, vs. 5 for the director alone.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "SCAPE 用故事图与视觉条件校验引导交互式视频世界模型按剧本推进：只允许当前场景的出边，先摆出提示视角，待独立判定模型确认玩家抵达地标后才切换场景。",
+      "contribution_zh": "提出故事图、分阶段提示与独立判定模型组成的条件校验转场控制，减少过早转场并支持路口分支选择。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40523",
@@ -8315,12 +8573,12 @@
         "updated_at": "2026-11-30T06:03:26Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "interactive_wm",
         "topics": [
-          "cs.HC",
-          "cs.CV",
-          "world model",
-          "world models"
+          "交互式视频世界模型",
+          "故事图控制",
+          "视觉条件校验",
+          "场景转场"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -8340,12 +8598,20 @@
           "https://arxiv.org/abs/2611.40523"
         ],
         "source_comment": "Accepted to IEEE ICCE 2027 (Oral presentation) The first three authors contributed equally to this work"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.6,
+        "reason": "叙事剧本驱动的交互视频生成控制，无动作条件、具身决策或机器人关联",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40518",
       "title": "Towards Agentic Embodied Intelligence",
-      "title_zh": "",
+      "title_zh": "迈向智能体化具身智能",
       "authors": [
         "Shengjun Zhang",
         "Simin Huang",
@@ -8363,8 +8629,8 @@
       ],
       "affiliations": [],
       "abstract": "Embodied Intelligence represents the ultimate frontier of bridging artificial intelligence with physical reality to achieve general-purpose physical agency. Recently, the infusion of multimodal foundation models has catalyzed an end-to-end sensorimotor paradigm, translating internet-scale semantic representations and human intents into motor actions. However, the prevailing monolithic paradigm treats continuous physical interaction as an unconstrained, open-loop sequence generation task. Consequently, it suffers from catastrophic compounding covariate drift, temporal attention dispersion over long horizons, and a complete absence of in-situ error recovery, fundamentally confining current systems to fragile, human-dependent conditional autonomy. We argue that transcending this plateau cannot be achieved by merely scaling feedforward policy weights; rather, the decisive breakthrough demands a fundamental paradigm shift toward Agentic Embodied Intelligence (AEI). In this survey, we examine embodied systems through an agentic lens, systematically characterizing the paradigm shift toward AEI across models, infrastructure, safety, data, environments, and evaluation. We formalize a cognitive closed loop: elucidating how physical grounding, deliberative planning, motor execution, and in-situ reflection dynamically interlock to bridge the chasm between abstract reasoning and continuous physical dynamics. Recognizing that the community remains in the nascent formative stage of building AEI, we critically dissect the prevailing open challenges across physical fidelity, real-time latency, and trustworthy deployment. We envision this work serving as a roadmap to guide future exploration toward resilient, general-purpose Physical AI in the open world.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "综述提出智能体化具身智能（AEI）范式，批判单体开环策略的协变量漂移与缺乏纠错，形式化感知接地、规划、执行与反思的认知闭环，并从模型、基础设施、安全、数据、环境与评测梳理路线与挑战。",
+      "contribution_zh": "系统界定AEI范式，形式化物理接地—规划—执行—反思闭环，并给出模型、数据、安全与评测的研究路线图。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40518",
@@ -8379,10 +8645,13 @@
         "updated_at": "2026-11-30T05:59:23Z"
       },
       "taxonomy": {
-        "route_id": "phys_engine",
+        "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "physical ai"
+          "embodied intelligence",
+          "agentic AI",
+          "vision-language-action",
+          "closed-loop control",
+          "physical AI"
         ],
         "relevance_score": 5.0,
         "relevance_reasons": [
@@ -8401,12 +8670,20 @@
           "https://arxiv.org/abs/2611.40518"
         ],
         "source_comment": "Project Page: https://agenticei.github.io/AEI-Survey-page/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.9,
+        "reason": "具身智能综述，聚焦智能体闭环与物理落地，直接相关。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40505",
       "title": "T4CT: Learning to Act from Test-Time Associative Memory",
-      "title_zh": "",
+      "title_zh": "T4CT：从测试时联想记忆学习行动",
       "authors": [
         "Youngju Na",
         "Sangmin Lee",
@@ -8419,8 +8696,8 @@
       ],
       "affiliations": [],
       "abstract": "Vision-language-action policies can retain past cues yet fail to use them when selecting actions. Our analysis identifies one source of this gap: partially noised training actions can reveal the intended choice during flow-matching training, reducing the incentive to learn how action selection depends on memory. We propose T4CT, which trains test-time associative memory through an action readout and uses this readout to initialize flow generation. An action readout predicts a chunk from the current observation and retrieved memory without access to the noised training action. Our analysis demonstrates that direct readout supervision drives cue-guided action selection, while initializing the flow from the readout pairs that choice with continuous refinement to improve over starting from a Gaussian source. Across MIKASA-Robo-VLA and RMBench, T4CT achieves competitive or higher average success than prior memory-augmented baselines, and we further evaluate it on real-world non-Markovian manipulation tasks.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "指出现有流匹配训练中带噪动作泄露选择意图，提出T4CT用动作读出从观测与检索记忆预测动作块并初始化流生成，在MIKASA-Robo-VLA、RMBench及真实非马尔可夫任务上成功率更高。",
+      "contribution_zh": "提出不依赖带噪训练动作的测试时联想记忆动作读出，并以其初始化流匹配生成，强化记忆引导的动作选择。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40505",
@@ -8437,10 +8714,12 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "cs.AI",
-          "cs.CV",
-          "vision-language-action"
+          "视觉语言动作模型",
+          "记忆增强策略",
+          "流匹配动作生成",
+          "机器人操作",
+          "非马尔可夫任务",
+          "测试时记忆"
         ],
         "relevance_score": 5.0,
         "relevance_reasons": [
@@ -8459,12 +8738,20 @@
           "https://arxiv.org/abs/2611.40505"
         ],
         "source_comment": "Project Page: https://youngju-na.github.io/T4CT/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.87,
+        "reason": "记忆增强VLA与流匹配动作生成，属具身智能，含真实机器人非马尔可夫操作实验。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40497",
       "title": "Slow-Feature Goal Scoring for Planning and Steering Manipulation Policies with World Models",
-      "title_zh": "",
+      "title_zh": "基于慢特征目标评分的世界模型规划与操作策略引导",
       "authors": [
         "Linh-Co Bui",
         "George Pippos",
@@ -8472,8 +8759,8 @@
       ],
       "affiliations": [],
       "abstract": "End-to-end trained World models (WMs) with isotropic Gaussian regularisation yield latents effective for decoding scene-centric features but not for goal-planning, limiting the effectiveness of latent predictive control (MPC) for robotic manipulation. We show that latent distance is more useful for planning once projected into the slow latent space using a deterministic, label-free function. This post-training projection of latents improves MPC and allows test-time world model steering (WMS) of manipulation policies, which raises success by 7.2 percentage points across 15 policy-task pairs across two end-to-end WMs, improving 14 and degrading none. The same WMS method on raw latents gains 1.3 points and regresses 3 of 15 cells. On an equivalent frozen DINO-WM, WMS loses 6.8 and 8.5 percentage points on raw and slow latents, respectively.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "论文将世界模型潜变量无标签后训练投影到慢特征空间，使潜在距离更适合机器人操作的目标规划，并用于测试时世界模型策略引导；在15个策略-任务对上平均提升7.2个百分点。",
+      "contribution_zh": "提出无标签的慢特征潜空间投影，改善世界模型潜在MPC与测试时策略引导，在多个操作任务上稳定提升成功率。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40497",
@@ -8490,10 +8777,10 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "world model",
-          "world models",
-          "robot"
+          "机器人世界模型",
+          "潜在规划",
+          "机械臂操作",
+          "模型预测控制"
         ],
         "relevance_score": 13.0,
         "relevance_reasons": [
@@ -8513,12 +8800,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40497"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.94,
+        "reason": "面向机器人操作的世界模型潜在规划与策略引导，直接属于机器人世界模型与控制。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40464",
       "title": "SVA-WAM: Learning Future Representations for World Action Models via Subgoals and Visual-Action",
-      "title_zh": "",
+      "title_zh": "SVA-WAM：通过子目标与视觉-动作学习世界动作模型的未来表征",
       "authors": [
         "Wenqi Zhu",
         "Fan Jia",
@@ -8527,8 +8822,8 @@
       ],
       "affiliations": [],
       "abstract": "World Action Models (WAMs) predict future visual dynamics and robot actions, using future representations to guide action generation. Effective guidance requires richer task and robot motion information in these future representations. However, most existing methods predict only short-horizon futures, providing limited information about later task stages. Moreover, future visual dynamics capture robot motion while including background and distractor objects that may interfere with action generation. To address these issues, we propose SVA-WAM, a framework for learning future representations for WAMs via long-horizon subgoal learning (LSL) and visual-action bridging (VAB). LSL captures long-horizon task progression, enriching future representations with information about later task stages. VAB introduces a robot-centric visual-action representation and inserts a visual-action expert between the video and action experts to connect predicted visual dynamics to robot actions. Together, these components guide action generation with task-aware and robot-centric future representations. Extensive experiments on both simulation benchmarks and real-world environments show the effectiveness of our method. For instance, SVA-WAM achieves a success rate of 74.8% on LIBERO-Plus, outperforming the baseline by 21.0%, highlighting strong generalization under environmental perturbations. On the long-horizon benchmark RMBench, SVA-WAM outperforms the baseline by 11.1%, demonstrating its ability to complete long-horizon tasks. Furthermore, real-world experiments demonstrate reliable long-horizon manipulation and robustness to environmental variations. The project is available at https://zwq456.github.io/SVA-WAM_web.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出SVA-WAM框架，用长时程子目标学习丰富未来表征中的后段任务信息，并以视觉-动作桥接构建以机器人为中心的表征，连接预测视觉动态与动作生成。在LIBERO-Plus、RMBench及真实环境验证长时程操作与鲁棒性。",
+      "contribution_zh": "提出长时程子目标学习与视觉-动作桥接，使世界动作模型获得任务感知、机器人中心的未来表征，显著提升长时程操作与环境扰动下的泛化。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40464",
@@ -8543,11 +8838,13 @@
         "updated_at": "2026-11-30T05:19:30Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "world action model",
-          "robot"
+          "世界动作模型",
+          "机器人操作",
+          "长时程规划",
+          "未来表征学习",
+          "视觉-动作模型"
         ],
         "relevance_score": 8.0,
         "relevance_reasons": [
@@ -8566,12 +8863,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40464"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "面向机器人操作的世界动作模型，学习长时程未来表征并指导动作生成，属具身智能核心范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40453",
       "title": "PruneCheck: Closed-Loop Selection for Safe Pruning of Vision-Language-Action Policies",
-      "title_zh": "",
+      "title_zh": "PruneCheck：面向视觉-语言-动作策略安全剪枝的闭环选择",
       "authors": [
         "Duy Tran Thanh",
         "Thien-Phuc Doan",
@@ -8580,8 +8885,8 @@
       ],
       "affiliations": [],
       "abstract": "Vision-language-action (VLA) policies achieve strong results in robot manipulation. Their size makes deployment on robot hardware costly, so they are pruned. Current methods select the components to remove with importance scores borrowed from language-model pruning. These scores are computed without running the policy. They can select components that the closed-loop policy cannot run without. One aggregate success rate does not reveal this error. We propose PruneCheck, a closed-loop pruning framework that selects the components to keep by paired ablation instead of by score. Cheap scores only rank the candidates. Exact paired tests on identical initial states, registered in advance, decide which candidate is kept. On eight public VLA-Adapter checkpoints, PruneCheck reduces 24 gated fusion connections to one while preserving task success on all eight. The learned gate selects a sufficient connection on five checkpoints. Block Influence, the score of ShortGPT and EfficientVLA, does so on two. Its choices reduce success from 100% to 0% on one task suite. On the shipped checkpoint, the pruned policy reaches 91.8% success against 93.0% over 500 episodes. PruneCheck costs 6 to 9 GPU-hours per checkpoint on one GPU.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "针对VLA机器人操作策略过大难部署，提出PruneCheck闭环剪枝框架，用预注册配对消融选择保留组件，而非离线重要性分数；在八个VLA-Adapter检查点上验证安全剪枝与任务成功率。",
+      "contribution_zh": "提出闭环配对消融的VLA剪枝选择方法，揭示离线重要性评分会误删闭环必需组件，并在八个检查点上保持成功率。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40453",
@@ -8598,11 +8903,11 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.CV",
-          "cs.LG",
-          "cs.RO",
           "vision-language-action",
-          "robot"
+          "robot manipulation",
+          "policy pruning",
+          "closed-loop evaluation",
+          "model compression"
         ],
         "relevance_score": 6.75,
         "relevance_reasons": [
@@ -8622,12 +8927,20 @@
           "https://arxiv.org/abs/2611.40453"
         ],
         "source_comment": "17 pages, 5 figures, 3 tables, supplementary information included. Submitted to Scientific Reports"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "面向VLA策略部署的闭环剪枝选择，直接服务机器人操作，方法与证据充分。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40451",
       "title": "StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation",
-      "title_zh": "",
+      "title_zh": "StateStream：面向交互式长视频生成的智能体世界状态推理与控制",
       "authors": [
         "Junwei Zhou",
         "Yuyao Zhang",
@@ -8635,8 +8948,8 @@
       ],
       "affiliations": [],
       "abstract": "Generating interactive long videos requires tracking an evolving world and reasoning about the consequences of user interactions, two essential capabilities for world modeling. Recent work emphasizes visual consistency over extended durations, yet state-aware interactivity also requires interpreting interactive prompts in context and retaining their effects through the subsequent generation process. To address this challenge, we present an agentic framework for world-state reasoning and planning on a frozen video generator without task-specific training. The framework links prompt interpretation and visual evidence through a shared world-state representation. Specifically, World-State Planning uses a persistent state program to resolve memory-dependent prompts and construct execution plans with action dependencies. State-Guided Memory Control coordinates persistent text conditioning with state-guided access to and local revision of entity-indexed visual references. Feedback-Guided Execution checks generated frames to govern step progression and memory updates, distinguishing requested changes from accepted visual evidence. We also introduce an evaluation protocol using timed interactive prompts and visual outcome checks to assess execution and long-horizon state retention, with causal and conditional tasks alongside paired interaction evaluation. Experiments show improved interaction success and long-horizon state retention, with gains on causal and conditional tasks and comparable visual quality, marking a step toward state-aware world modeling.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出无需训练的智能体框架，在冻结视频生成器上通过共享世界状态表示进行提示解析、状态规划与记忆控制，并利用反馈检查生成帧以维持长时交互状态。",
+      "contribution_zh": "构建持久状态程序与实体索引视觉记忆，协调动作依赖执行和反馈更新，提升交互成功率与长时状态保持。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40451",
@@ -8651,11 +8964,13 @@
         "updated_at": "2026-11-30T05:04:34Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "interactive_wm",
         "topics": [
-          "cs.CV",
-          "world model",
-          "video generation"
+          "交互式世界模型",
+          "长视频生成",
+          "世界状态推理",
+          "智能体规划",
+          "视频生成"
         ],
         "relevance_score": 7.5,
         "relevance_reasons": [
@@ -8675,20 +8990,28 @@
           "https://arxiv.org/abs/2611.40451"
         ],
         "source_comment": "23 pages, 15 figures, check out the project page: https://colezwhy.github.io/statestream-page/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.74,
+        "reason": "聚焦交互式视频生成中的世界状态建模与长时状态保持，属世界模型范畴，虽未直接涉及机器人。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40448",
       "title": "Myodyssey: A Muscle-Driven Motion Generalist Trained through a Differentiable Musculoskeletal World Model",
-      "title_zh": "",
+      "title_zh": "Myodyssey：通过可微肌肉骨骼世界模型训练的肌肉驱动运动通才",
       "authors": [
         "Yifei Yuan",
         "Xianlian Zhou"
       ],
       "affiliations": [],
       "abstract": "Generalist motion-tracking policies trained on hundreds of hours of motion capture reproduce diverse human movements with humanoid robots and torque-driven characters. However, extending this capability to musculoskeletal models remains costly because of their more complex joint structures and muscle geometry, together with the need to control hundreds of redundant muscles. We present Myodyssey, a muscle-driven motion generalist for a 354-muscle full-body model, trained through a differentiable musculoskeletal world model. The world model computes muscle forces and joint torques analytically using a fitted surrogate of the muscle geometry and learns only the skeletal and contact dynamics from these torques, accelerating policy learning relative to an activation-input world model. The policy likewise observes its muscles through the joint torques, making its observation invariant to activation differences in the torque-null space that produce no net torque. Under the same effort penalty, this observation reduces excess muscle effort from 232 to 38%. Trained on 175 h of flat-ground motion, Myodyssey tracks 97.8% of the motions of 8 held-out subjects and all 108 test motions from KIT, an unseen dataset, under a 0.5 m tracking threshold. Further training on the full 182 h library with a local heightmap extends the policy to terrain, with 92 to 100% success on stairs, ramps, seats and box steps and 81% on KIT terrain, while retaining 98.2% flat-ground success. The flat-ground policy reaches about 90% validation success under the 0.5 m threshold after about 25 min, and both training stages run to early stopping in about 11 h on a single RTX PRO 6000 GPU. These results show that exploiting known muscle mechanics in both dynamics learning and policy observation enables efficient training of muscle-driven generalists with broad motion coverage and lower excess muscle effort.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "为354块肌肉的全身肌肉骨骼模型构建可微世界模型：肌肉力与关节力矩由拟合的肌肉几何代理解析计算，骨骼与接触动力学从力矩中学习。策略以关节力矩感知肌肉，在175小时动捕数据上训练，跟踪成功率97.8%，并扩展至地形行走。",
+      "contribution_zh": "提出解析肌肉力学与学习动力学结合的可微世界模型，并将策略观测改为力矩不变表示，使训练更快、多余肌肉用力从232%降至38%，实现宽覆盖的肌肉驱动运动通才。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40448",
@@ -8705,10 +9028,11 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "cs.LG",
-          "world model",
-          "robot"
+          "肌肉骨骼人形",
+          "运动跟踪通才",
+          "可微世界模型",
+          "力矩空间观测",
+          "模型驱动策略学习"
         ],
         "relevance_score": 6.75,
         "relevance_reasons": [
@@ -8728,12 +9052,20 @@
           "https://arxiv.org/abs/2611.40448"
         ],
         "source_comment": "28 pages, 11 figures, 19 tables. Project page: https://fitz-yuan.github.io/Myodyssey/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.82,
+        "reason": "面向肌肉骨骼人形模型的运动通才，构建可微世界模型并用于策略学习，属物理智能核心范畴",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40406",
       "title": "FreeAct: Demonstration-Free Robot Adaptation via Action-Grounded Generated Videos",
-      "title_zh": "",
+      "title_zh": "FreeAct：基于动作接地生成视频的无演示机器人自适应",
       "authors": [
         "Zhe-Han Mo",
         "Jia-Ning Li",
@@ -8743,8 +9075,8 @@
       ],
       "affiliations": [],
       "abstract": "Adapting pretrained Vision-Language-Action (VLA) policies to new deployment environments typically requires collecting expert demonstrations in each target domain, which is costly and difficult to scale. In this paper, we present FreeAct, a framework for demonstration-free robot adaptation that converts generated videos into physically grounded supervision. A key challenge is that generated manipulation videos, while visually plausible, often contain embodiment artifacts and kinematic inconsistencies that make direct inverse-dynamics labeling unreliable. FreeAct addresses this challenge by learning a discrete latent action space from large-scale multi-lab robot videos and aligning it with camera-frame end-effector SE(3) motion and gripper-state changes. The resulting latent action tokenizer captures task-relevant motion while reducing reliance on embodiment-specific visual artifacts, enabling generated target-domain videos to be pseudo-labeled with reliable latent action tokens. These tokens are first injected into VLA pretraining and then used, together with source-domain action supervision, to adapt the policy to unseen environments. Empirically, FreeAct improves success from 2% to 57% under target-domain shift using generated videos alone, and further to 74% through self-evolution guided by a multimodal large language model (MLLM) on the policy's own rollouts, without expert demonstrations. Further analysis shows that the learned latent action space forms a kinematically structured and transferable representation, establishing generated videos as a scalable source of supervision for robot manipulation. Code and data are available at https://freeact.pages.dev",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出FreeAct，从多机器人视频学习离散潜在动作空间，并与末端执行器SE(3)运动及夹爪状态对齐，将生成的目标域视频伪标注为可靠动作token，用于VLA预训练与环境自适应，无需专家演示。",
+      "contribution_zh": "构建动作接地的潜在动作tokenizer，把生成视频转化为物理监督；实现无演示机器人自适应，并借MLLM自进化提升目标域成功率。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40406",
@@ -8761,9 +9093,12 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "vision-language-action",
-          "robot"
+          "机器人自适应",
+          "视觉语言动作模型",
+          "生成视频监督",
+          "潜在动作空间",
+          "动作接地",
+          "无演示学习"
         ],
         "relevance_score": 5.62,
         "relevance_reasons": [
@@ -8783,12 +9118,20 @@
           "https://arxiv.org/abs/2611.40406"
         ],
         "source_comment": "Accepted to NeurIPS 2026. 22 pages, 11 figures. Project page: https://freeact.pages.dev"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.92,
+        "reason": "将生成视频经动作接地潜动作伪标注用于VLA自适应，属具身智能与机器人基础模型，建议收录。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40351",
       "title": "Swerve, Don't Wait: In-Flight Action Response for Interactive World Models",
-      "title_zh": "",
+      "title_zh": "Swerve，不要等待：交互式世界模型的生成中动作响应",
       "authors": [
         "Moxu Duan",
         "Mengfei Gu",
@@ -8797,8 +9140,8 @@
       ],
       "affiliations": [],
       "abstract": "Interactive video world models generate video chunk by chunk, causing a critical latency bottleneck: actions arriving mid-generation (in-flight actions) are delayed until the next chunk. Existing training-free updates fail to effectively alter the current chunk's trajectory, while trained correctors lack generalization across different backbones and novel actions. We uncover denoising inertia as the root cause of this failure: in few-step samplers, the first denoising step largely dictates the action trajectory (persistence), while later steps read little of the action (resistance) and mainly add refinement that is largely shared across actions. Guided by this insight, we propose Swerve, a training-free, plug-and-play denoising-state editor for interactive video world models. Swerve rewrites the first step under the new action, partially retains the reusable refinement from completed steps, and reallocates the remaining steps to preserve the original computational budget. A frame mask further enables precise sub-chunk control, seamlessly handling short key presses and multiple rapid actions within a single chunk. Extensive experiments across diverse mainstream backbones demonstrate its broad applicability: Swerve responds $2.61\\times$ and $1.87\\times$ earlier than the default waiting strategy on minWM and HY-WorldPlay, respectively, achieving near-perfect fidelity to full regeneration (LPIPS of 0.040 and 0.025) with uncompromised visual quality ($-0.03\\%$ VBench score). Furthermore, Swerve is orthogonal to existing training-free accelerators, further boosting HY-WorldPlay's response speedup from $1.87\\times$ to $2.70\\times$.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出无需训练、即插即用的去噪状态编辑器，在视频分块生成中即时响应中途到达的动作，通过重写首步并保留可复用细化，降低交互延迟。",
+      "contribution_zh": "揭示去噪惯性，提出Swerve改写首步去噪并重分配步数，实现飞行中动作响应与亚块控制。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40351",
@@ -8813,12 +9156,13 @@
         "updated_at": "2026-11-30T03:39:17Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "interactive_wm",
         "topics": [
-          "cs.CV",
-          "cs.AI",
-          "world model",
-          "world models"
+          "交互式世界模型",
+          "动作条件视频生成",
+          "去噪惯性",
+          "低延迟推理",
+          "机器人仿真"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -8838,12 +9182,20 @@
           "https://arxiv.org/abs/2611.40351"
         ],
         "source_comment": "Project page: https://paprikkam9.github.io/swerve-project/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.95,
+        "reason": "面向交互式视频世界模型的中途动作响应，直接服务物理智能仿真与交互，应收录。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40348",
       "title": "Eq.Bot: Model-Agnostic Canonicalization for Equivariant Robotic Manipulation",
-      "title_zh": "",
+      "title_zh": "Eq.Bot：面向等变机器人操作的模型无关规范化框架",
       "authors": [
         "Jian Deng",
         "Yuandong Wang",
@@ -8854,8 +9206,8 @@
       ],
       "affiliations": [],
       "abstract": "Robotic manipulation is shifting from task-specific learning towards general-purpose vision-language-action (VLA) models. Despite their strong semantic generalization, these models remain sensitive to geometric transformations such as rotations. Existing approaches introduce equivariance through specialized architectures or symmetrization, often requiring network modifications or repeated policy evaluations. Meanwhile, heterogeneous action representations across VLA architectures further complicate maintaining geometric consistency. Inspired by human spatial reasoning, we propose EqBot, a model-agnostic canonicalization framework grounded in group equivariance for geometrically consistent robotic manipulation. EqBot aligns observations to a learned canonical frame, evaluates the base policy once, and recovers actions in the original coordinates through representation-specific mappings, preserving the policy's internal architecture. Experiments across four simulation benchmarks and three real-world tasks demonstrate improved manipulation performance across CNN- and Transformer-based policies of different scales while introducing modest inference overhead. The project website is available at: https://dj9425.github.io/Eq.Bot.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出模型无关的规范化框架EqBot，将观测对齐到学习到的规范坐标系，单次评估基础策略并通过表示特定映射恢复原坐标动作，提升VLA与操作策略的几何一致性。",
+      "contribution_zh": "在不修改策略架构的前提下引入群等变规范化，统一异构动作表示并提升旋转等几何变换下的操作性能。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40348",
@@ -8870,12 +9222,12 @@
         "updated_at": "2026-11-30T03:36:02Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "spatial",
         "topics": [
-          "cs.RO",
-          "cs.AI",
-          "vision-language-action",
-          "robot"
+          "机器人操作",
+          "视觉语言动作模型",
+          "等变学习",
+          "空间规范化"
         ],
         "relevance_score": 5.62,
         "relevance_reasons": [
@@ -8894,20 +9246,28 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40348"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.95,
+        "reason": "面向机器人操作的VLA几何等变与空间规范化，直接服务物理智能。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40336",
       "title": "A Unified View of Distribution Shift in Machine Learning: From Classical Foundations to Foundation Models",
-      "title_zh": "",
+      "title_zh": "机器学习中分布偏移的统一视角：从经典基础到基础模型",
       "authors": [
         "Behraj Khan",
         "Tahir Qasim Syed"
       ],
       "affiliations": [],
       "abstract": "Distribution shift occurs when the data distribution changes between training and deployment. This survey unifies the terminology used to study distribution shift across classical machine learning, federated learning, foundation models, and world models. We connect a taxonomy of changes in the joint distribution of inputs and labels to causal assumptions that determine which shifts can be identified. We review methods for shift detection, correction, and performance estimation without target labels, and organize adaptation methods by what target information is available and when. We synthesize evidence that changes in the label distribution conditional on inputs dominate on the tabular benchmarks reviewed, and connect the taxonomy to anomaly, open-set, and out-of-distribution detection. For foundation models, we examine effective robustness, robust fine-tuning, and test-time adaptation. For world models, where an agent's actions shape the data it encounters, we bound model-based decision error in terms of a policy-induced density ratio and a horizon-dependent model error, and identify conditions under which interaction reveals dynamics shifts on the visited support. We summarize benchmarks and metrics, compare the scope of 27 existing surveys, and outline open research problems.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "综述统一经典机器学习、联邦学习、基础模型与世界模型中的分布偏移术语，梳理检测、校正、无标签性能估计与适应方法，并讨论基准和开放问题。",
+      "contribution_zh": "建立分布偏移分类与因果假设的联系，总结基础模型鲁棒性与世界模型中基于策略密度比的决策误差界。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40336",
@@ -8922,12 +9282,13 @@
         "updated_at": "2026-11-30T03:22:14Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "causal",
         "topics": [
-          "cs.LG",
-          "cs.AI",
-          "world model",
-          "world models"
+          "distribution shift",
+          "world models",
+          "robustness",
+          "foundation models",
+          "causal assumptions"
         ],
         "relevance_score": 10.0,
         "relevance_reasons": [
@@ -8946,12 +9307,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40336"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.93,
+        "reason": "通用机器学习分布偏移综述，仅少量提及世界模型，未直接服务机器人或物理智能。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40310",
       "title": "AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training",
-      "title_zh": "",
+      "title_zh": "AIRoA MoMa：面向移动操作数据采集、转换与VLA预训练的机队规模平台",
       "authors": [
         "Ryosuke Takanami",
         "Petr Khrapchenkov",
@@ -8975,8 +9344,8 @@
       ],
       "affiliations": [],
       "abstract": "Robot policies are often pre-trained on diverse real-world demonstrations and then fine-tuned for individual tasks. For mobile manipulation tasks such as shelf restocking, demonstrations must capture both base motion and object handling. Collecting such data across sites requires consistent procedures, yet a finished dataset reveals little about how demonstrations were recorded, checked, and selected for training. We present the AIRoA MoMa (Mobile Manipulation) platform, which we used to collect over 80,000 hours of teleoperation data with 56 Toyota Human Support Robots across eight sites. We record the order and outcome of each step so users can select individual steps while retaining their task context. We release rebake, which converts ROS recordings into LeRobot episodes, and AIRoA MoMa 5k, a dataset of 5,025 hours of successful steps. We continually pre-trained the $π_{0.5}$ vision-language-action model on 15,952 hours of internal data and release the checkpoint and training code. Fine-tuned policies succeeded in 60 of 70 real-robot trials (85.7%) across 14 steps from five tasks, each tested from its designated initial state.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "用56台机器人在8个站点采集超8万小时遥操作数据，开源ROS转LeRobot工具rebake与5025小时数据集，并持续预训练π0.5视觉语言动作模型。",
+      "contribution_zh": "提供8万小时真实移动操作数据采集流程、开源转换工具rebake与5k数据集，开源π0.5持续预训练检查点与代码，真机14步成功率85.7%。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40310",
@@ -8993,10 +9362,11 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "cs.LG",
-          "vision-language-action",
-          "robot"
+          "移动操作",
+          "视觉语言动作模型",
+          "遥操作数据采集",
+          "机器人数据集",
+          "预训练与微调"
         ],
         "relevance_score": 5.5,
         "relevance_reasons": [
@@ -9016,12 +9386,20 @@
           "https://arxiv.org/abs/2611.40310"
         ],
         "source_comment": "13 pages, 7 figures, 4 tables. This work has been submitted to the IEEE for possible publication. Project page: https://research.airoa.io/publications/moma/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.92,
+        "reason": "机队级移动操作真机数据采集平台，直接服务VLA预训练与真机验证",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40282",
       "title": "WorldAug: Augmenting Robot Demonstrations through Physical-World Randomization and Controlled Perturbations",
-      "title_zh": "",
+      "title_zh": "WorldAug：通过物理世界随机化与受控扰动增强机器人演示",
       "authors": [
         "Imran Kabir",
         "Yaoyu He",
@@ -9030,8 +9408,8 @@
       ],
       "affiliations": [],
       "abstract": "Learning from demonstration requires data that cover the visual and physical conditions a robot will encounter. Collecting this variation manually is labor-intensive, while augmentation must preserve consistency between observations and executable actions. We present WorldAug, a system that turns a verified seed demonstration into a repeatable physical data-generation process. For each task variant, the system reuses the authored task structure: a Doer robot executes the task with controlled perturbations and resets the target, while a Randomizer robot adds and relocates physical objects between episodes. Each additional episode records observations and actions from the same physical interaction. Our prototype pairs a fixed-base Trossen WidowX arm with a Stretch 3 mobile manipulator and supports variation in target placement, distractors, illumination, and pre-grasp approaches. In a pick-and-place study with eight target objects, eight seed demonstrations produce 480 additional physical episodes. Fine-tuning $π_{0.5}$, a vision-language-action (VLA) model, on the generated dataset increases success from 8.33% to 95.83% under target-position variation and from 4.17% to 66.67% with 11 distractors, compared with a 16-demonstration manual baseline. MT-ACT, a policy trained from scratch, also benefits from the generated data. With varied target positions, its success rate increases from 0.00% to 45.83% without distractors and from 0.00% to 29.17% with 11 distractors.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出WorldAug系统，将一条已验证演示转为可重复的物理数据生成流程：执行机器人受控扰动完成任务并复位目标，随机化机器人增删与挪动物体，逐回合记录同步的观测与动作。",
+      "contribution_zh": "用双机器人实机流程批量生成保持观测-动作一致的演示数据，显著提升π0.5与MT-ACT在目标位置变化和干扰物场景下的成功率。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40282",
@@ -9046,13 +9424,13 @@
         "updated_at": "2026-11-30T02:15:04Z"
       },
       "taxonomy": {
-        "route_id": "action_ground",
+        "route_id": "gen_simulator",
         "topics": [
-          "cs.RO",
-          "cs.CV",
-          "cs.LG",
-          "vision-language-action",
-          "robot"
+          "机器人演示增强",
+          "视觉语言动作模型",
+          "模仿学习",
+          "物理随机化",
+          "数据生成"
         ],
         "relevance_score": 5.62,
         "relevance_reasons": [
@@ -9071,12 +9449,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40282"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.86,
+        "reason": "面向机器人演示数据增强，直接服务VLA与模仿学习，属具身智能范畴",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40265",
       "title": "Rethinking Planning Recovery in Quantized Latent World Models",
-      "title_zh": "",
+      "title_zh": "重新思考量化潜在世界模型中的规划恢复",
       "authors": [
         "Chunzheng Li",
         "Jin Wang",
@@ -9088,8 +9474,8 @@
       ],
       "affiliations": [],
       "abstract": "Low-bit weight quantization reduces the storage and transfer costs of latent world models for planning (LWM-P), but can substantially degrade their closed-loop planning performance. Yet the extent to which this degradation can be recovered across different world models remains unclear. Moreover, closed-loop success rates alone offer limited insight into the sources of planning degradation, motivating more controlled analysis of quantization-induced distortions. We first investigate recoverability through post-training calibration, showing that combining local reconstruction with global full-precision (FP) supervision can restore 4-bit weight-quantized (W4) planning performance to near-FP levels across diverse models and tasks. However, both the initial degradation and the effectiveness of recovery strategies vary substantially across architectures. To investigate these differences, we model measured quantization residuals and perform controlled distortion injection at different strengths and interfaces, together with cross-model transfer. Our controlled interventions reveal that mean squared prediction error alone cannot fully characterize planning sensitivity, as error location and distribution also influence closed-loop success. Cross-model distortion transfer further reveals that models with stronger W4 performance can be more sensitive to controlled perturbations, while those with poorer W4 performance can remain resilient, highlighting the distinct roles of distortion generation and planning tolerance.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "研究低比特权重量化对潜在世界模型闭环规划的影响，提出结合局部重建与全局全精度监督的校准恢复方法，并通过残差建模与受控失真注入分析误差位置、分布及跨模型迁移的作用。",
+      "contribution_zh": "提出量化校准恢复方法使W4规划接近全精度，并揭示预测误差均值不足以刻画规划敏感性，误差位置、分布与模型容错度同样关键。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40265",
@@ -9106,9 +9492,11 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.RO",
-          "world model",
-          "world models"
+          "潜在世界模型",
+          "量化",
+          "闭环规划",
+          "鲁棒性",
+          "模型校准"
         ],
         "relevance_score": 12.5,
         "relevance_reasons": [
@@ -9127,12 +9515,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40265"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.85,
+        "reason": "研究潜在世界模型量化后的闭环规划恢复与失真敏感性，直接服务世界模型规划。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.40244",
       "title": "QuadArm-VLA: Shaping Vision-Language-Action Systems for General Quadrupedal Whole-Body Loco-Manipulation",
-      "title_zh": "",
+      "title_zh": "QuadArm-VLA：面向四足全身移动操作的视觉-语言-动作系统构建",
       "authors": [
         "Zhiming Xu",
         "Xu Li",
@@ -9142,8 +9538,8 @@
       ],
       "affiliations": [],
       "abstract": "Autonomous quadrupedal loco-manipulation systems remain underexplored. Extending humanoid vision-language-action (VLA) pipelines is not straightforward, as this composite embodiment has no direct kinematic counterpart from which motion references can be retargeted. This raises two open questions: how an arm-body-coordinated whole-body controller should be derived, and how it should be bridged with a VLA policy using an appropriate action representation. Our key insight is that coordination discovery and execution can be separated. We first train a whole-body controller that discovers arm-body coordination and serves as the teleoperation interface, then re-express this coordination in a decoupled controller whose structured interface enables precise execution. We subsequently adapt a pretrained VLA to predict this interface, and the resulting system, QuadArm-VLA, reaches 91% average task progress across five mobile, contact-rich, and constrained manipulation tasks. Real-world demonstrations are available at https://quadarm-vla.github.io/. Our results provide practical guidance for acquiring coordinated motion and constructing VLA action interfaces for embodiments without a natural kinematic counterpart, and we will open-source our code to aid future research on relevant systems.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "将协调发现与执行分离：先训练发现臂身协调的全身控制器作为遥操作接口，再解耦为结构化控制器，并微调预训练VLA预测该接口，五类接触丰富任务平均进度达91%。",
+      "contribution_zh": "为无天然运动学对应本体的四足机器人，给出协调运动获取与VLA动作接口构建的可行方案。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.40244",
@@ -9160,8 +9556,11 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.RO",
-          "vision-language-action"
+          "视觉-语言-动作模型",
+          "四足机器人",
+          "全身移动操作",
+          "动作表示",
+          "全身控制"
         ],
         "relevance_score": 6.25,
         "relevance_reasons": [
@@ -9179,12 +9578,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.40244"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.94,
+        "reason": "四足全身移动操作VLA系统，直接服务具身智能与机器人动作接口研究",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.39990",
       "title": "Planning as Likelihood Evaluation: A Score-Based Theory of Joint-Embedding World Models",
-      "title_zh": "",
+      "title_zh": "规划即似然评估：联合嵌入世界模型的分数理论",
       "authors": [
         "Junyi Hu",
         "Zhewen He",
@@ -9196,8 +9603,8 @@
       ],
       "affiliations": [],
       "abstract": "Joint-embedding world models predict the future in representation space, and a robot plans with them by scoring imagined outcomes against a goal. The score is written by hand: a distance between the latent rolled out to the horizon and the goal latent. It treats an implausible goal like a likely one, sees the goal at one fixed scale, accepts only image goals, and costs a rollout per candidate. We take a different view of the same model. Under denoising score matching, the predictor's objective at a goal bounds the negative log-likelihood of that goal under the candidate actions, and the hand-written distance is this bound's term at the highest noise level. Planning is then likelihood evaluation: one forward pass per candidate, with no rollout and no distance function. The noise level sets the resolution of the cost, the training horizon sets its range, and goals multiply, so an image, several views and a language instruction condition one energy. The same reading says how to train the predictor: predict the clean target at the noise levels where the actions are read. The resulting model, S-JEPA, plans CALVIN manipulation through a frozen video encoder from the instruction alone, completing 63% of the validation windows against 31% for the hand-written distance from a goal image. Where the actions leave the future undetermined, it reaches the goal in 0.86 of instances against 0.38. Read from the released navigation world model without training, the energy reaches the official rollout planner's error in a fortieth of its time, and on PointMaze it matches the DINO-WM planner in a sixteenth. On a real robot arm it completes 85 of 100 trials from a goal image against 60 for the hand-written distance, and 94 from typed instructions.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出将JEPA世界模型规划视为似然评估，用去噪分数匹配把手工潜在距离替换为能量，一次前向即可评估候选动作，支持图像、多视角与语言目标，并在CALVIN、导航和真机操作验证。",
+      "contribution_zh": "建立联合嵌入世界模型的分数规划理论，提出S-JEPA，去除rollout与手工距离，实现多模态目标条件规划并显著提升成功率。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.39990",
@@ -9212,13 +9619,13 @@
         "updated_at": "2026-11-29T19:10:47Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "jepa",
         "topics": [
-          "cs.RO",
-          "world model",
-          "world models",
-          "robot",
-          "jepa"
+          "联合嵌入世界模型",
+          "基于分数的规划",
+          "机器人操作",
+          "视觉导航",
+          "多模态目标条件"
         ],
         "relevance_score": 18.0,
         "relevance_reasons": [
@@ -9240,12 +9647,20 @@
           "https://arxiv.org/abs/2611.39990"
         ],
         "source_comment": "22 pages, 13 figures, 16 tables"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.96,
+        "reason": "面向机器人联合嵌入世界模型的分数规划，含真机与导航实验，属具身智能。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.39936",
       "title": "From Actions to Reactions: Learning Instrument-Conditioned Tissue Geometry for Surgical World Modeling",
-      "title_zh": "",
+      "title_zh": "从动作到反应：学习器械条件组织几何用于手术世界建模",
       "authors": [
         "Haoran Shi",
         "Zhixin Wu",
@@ -9258,8 +9673,8 @@
       ],
       "affiliations": [],
       "abstract": "Surgical world models predict future surgical observations from visual history and instrument actions, supporting surgical simulation and robot learning. However, existing approaches often prioritize instrument motion and visual fidelity, leaving the resulting tissue reactions implicit in video synthesis. We present SurgReact, a surgical world model that explicitly models tissue reactions before generating future video. Our key idea is to predict tissue responses as pointmaps, allowing deformation to be directly learned and supervised before appearance synthesis. SurgReact first forecasts instrument trajectories and transports the observed instrument surface to construct future instrument pointmaps. An action-conditioned tissue reaction predictor then combines future instrument geometry with historical tissue observations, constructs a geometric reference, and learns coordinate refinements to capture how tissue reacts to instrument motion. The resulting pointmaps guide video generation, while teacher--student distillation helps the generator use imperfect predicted geometry. Experiments demonstrate state-of-the-art video quality and instrument--tissue interaction fidelity on the evaluated benchmarks. Furthermore, SurgReact-generated data improves downstream policy performance, demonstrating its value as a source of training experience for robot learning.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "提出SurgReact手术世界模型，先由器械动作预测组织反应点图，再生成未来视频；视频质量与器械-组织交互保真度达SOTA，生成数据可提升下游策略性能。",
+      "contribution_zh": "将组织反应显式建模为点图并作为动作条件几何先验指导视频生成，用师生蒸馏容忍不完美几何，验证生成数据可用于机器人策略学习。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.39936",
@@ -9274,14 +9689,14 @@
         "updated_at": "2026-11-29T18:09:25Z"
       },
       "taxonomy": {
-        "route_id": "latent_wm",
+        "route_id": "interactive_wm",
         "topics": [
-          "cs.CV",
-          "world model",
-          "world models",
-          "robot",
-          "action-conditioned",
-          "video generation"
+          "手术世界模型",
+          "动作条件预测",
+          "组织形变",
+          "点图几何",
+          "机器人学习",
+          "视频生成"
         ],
         "relevance_score": 16.75,
         "relevance_reasons": [
@@ -9303,12 +9718,20 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.39936"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.92,
+        "reason": "动作条件手术世界模型，显式建模组织反应并服务机器人学习，契合范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.39834",
       "title": "Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation",
-      "title_zh": "",
+      "title_zh": "Flow2Act：通过几何落地的运动预期学习行动",
       "authors": [
         "Lijun Guo",
         "Haoyu Zhao",
@@ -9322,8 +9745,8 @@
       ],
       "affiliations": [],
       "abstract": "Successful manipulation requires understanding scene geometry and anticipating how scene points will move during interaction. Action imitation supervises robot commands, but does not explicitly shape the vision-language-action (VLA) model's representations of these spatial and temporal relationships. We present Flow2Act, a framework that uses geometrically grounded motion anticipation to condition action generation. Within a pretrained VLA, learnable future queries integrate current visual features with sparse observations from previous replanning steps. A frozen geometry teacher grounds the visual features via distillation, while paired 2D trajectories and relative-scale 3D displacement targets supervise the queries to anticipate where current scene anchors will move over the action horizon. The same query representations condition the native action generator through their layer-wise key-value states, providing a shared pathway for motion prediction and control. At deployment, Flow2Act uses only RGB observations, robot states, and decision history, without teacher networks and dense prediction heads. Evaluations across four pretrained VLA backbones and three simulation benchmarks show aggregate success gains over the corresponding base policies, complemented by experiments on six real-world manipulation tasks.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "在预训练VLA中引入可学习未来查询，用冻结几何教师蒸馏与2D轨迹、相对尺度3D位移监督，使查询预测场景锚点在动作时域内的运动，并以其逐层键值状态调制原生动作生成器；部署仅需RGB、机器人状态与决策历史。",
+      "contribution_zh": "提出几何落地的运动预期框架，将空间-时间运动预测与动作生成共享表征，在四个VLA主干、三个仿真基准与六项真实操作任务上验证成功率提升。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.39834",
@@ -9340,11 +9763,12 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.CV",
-          "cs.AI",
-          "cs.RO",
-          "vision-language-action",
-          "robot"
+          "视觉语言动作模型",
+          "机器人操作",
+          "运动预期",
+          "几何落地",
+          "空间推理",
+          "动作条件预测"
         ],
         "relevance_score": 5.5,
         "relevance_reasons": [
@@ -9364,12 +9788,20 @@
           "https://arxiv.org/abs/2611.39834"
         ],
         "source_comment": "22 pages, 9 figures"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.88,
+        "reason": "面向VLA的几何动作预期与操作策略，属具身智能核心范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.39709",
       "title": "Persistence Floors: What Copying the Last Frame Already Scores in World-Model Evaluation",
-      "title_zh": "",
+      "title_zh": "持续性地板：在世界模型评估中复制最后一帧已能得多少分",
       "authors": [
         "Michael Surazhsky",
         "Yuval Elovici",
@@ -9377,8 +9809,8 @@
       ],
       "affiliations": [],
       "abstract": "World models are routinely evaluated by how closely their predictions match the future: latent error, variance explained, LPIPS and SSIM of decoded frames. Every such number has a trivial reference that is rarely reported, which is the score obtained by copying the most recent observation forward. We measure this persistence floor on four released world models: DINO-WM, an independent retrain of it, JEPA-WM and LeWM. Each is scored with its own code, on its own validation split, with prediction and floor computed in one pass. The floor is high, and copying alone clears an absolute 0.5 threshold in 28 of 38 (model, environment, read-out) cells. Within a single checkpoint, the choice among three read-outs of the same visual latent moves the floor by 0.55 to 1.37, depending on model and environment. Across three independently trained models on one encoder family, the floors agree to within 0.005 when read per dimension and 0.03 when read per patch, so the floor is fixed by the encoder, the data and the read-out before any predictor is trained. We report lift = (v - floor)/(ceiling - floor), which for variance explained is the mean-square-error skill score against persistence. We prove that lift is invariant to the read-out's normalization and confirm it on public checkpoints: between two read-outs the raw score of an untrained predictor moves by up to 1.86, while its lift moves by less than 2x10^-4. We also place the floor beside published tables. DINO-WM's own LPIPS and SSIM beat copying by a wide margin, while all four PushT LPIPS baselines in the same table score worse than copying the previous frame.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "测量四个世界模型的持久性基线，发现复制上一帧得分很高，提出lift指标消除读数归一化影响并验证不变性。",
+      "contribution_zh": "揭示世界模型评估中持久性基线被忽视，提出lift指标并证明其读数归一化不变性。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.39709",
@@ -9395,12 +9827,11 @@
       "taxonomy": {
         "route_id": "latent_wm",
         "topics": [
-          "cs.LG",
-          "cs.CV",
-          "cs.RO",
-          "world model",
-          "world models",
-          "jepa"
+          "世界模型评估",
+          "持久性基线",
+          "潜在世界模型",
+          "JEPA",
+          "机器人学习"
         ],
         "relevance_score": 15.0,
         "relevance_reasons": [
@@ -9421,12 +9852,20 @@
           "https://arxiv.org/abs/2611.39709"
         ],
         "source_comment": "18 pages, 2 figures, 7 tables. Code, data and per-window scores are in the ancillary files. A 4-page version was accepted at the NeurIPS 2026 Workshop on Robot Learning with World Models (non-archival)"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.95,
+        "reason": "研究世界模型评估的持久性基线，直接相关且方法严谨。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
       "id": "arxiv:2611.39685",
       "title": "Parameter-Efficient Multi-Task Reinforcement Learning for Vision-Language-Action Models",
-      "title_zh": "",
+      "title_zh": "面向视觉-语言-动作模型的参数高效多任务强化学习",
       "authors": [
         "Xueyang Guo",
         "Yihan Zhou",
@@ -9439,8 +9878,8 @@
       ],
       "affiliations": [],
       "abstract": "Reinforcement learning (RL) post-training improves vision-language-action (VLA) models from environment feedback, yet updating the entire multimodal model is costly. Freezing the backbone and training compact adapters reduces this overhead, but how adapter design governs VLA post-training remains poorly understood. We study parameter-efficient multi-task RL post-training for VLA models under matched experimental conditions. Apparent performance gaps across adapter parameterizations stem primarily from the per-update policy step size they induce rather than from adapter capacity: a fixed learning rate produces markedly different policy steps across structures, and this mapping drifts upward during training. Mechanistic analysis shows that sampling noise dominates single-step gradients, so parameterization mainly sets how a learning rate maps to a policy step, whereas across steps only a small shared signal accumulates, enabling a compact adapter aligned with the principal input directions of the pretrained weights to reach comparable success. Building on this diagnosis, we present PE-RL, which pairs online closed-loop step-size regulation toward a plateau target with zero-residual principal-direction initialization of a single low-rank adapter. Across distinct VLA architectures, RL algorithms, and multi-task manipulation benchmarks, PE-RL matches full-parameter RL while updating less than 0.5% of the parameters.",
-      "summary_zh": "",
-      "contribution_zh": "",
+      "summary_zh": "研究VLA参数高效多任务RL后训练，发现适配器差异主要源于策略步长而非容量；提出PE-RL，以闭环步长调节和主方向初始化单低秩适配器，在多架构操作基准上匹配全参数RL，仅更新不足0.5%参数。",
+      "contribution_zh": "揭示适配器性能差异源于策略步长，提出PE-RL，通过闭环步长调节与主方向初始化实现参数高效VLA多任务RL后训练。",
       "source": {
         "kind": "arxiv",
         "external_id": "2611.39685",
@@ -9457,9 +9896,10 @@
       "taxonomy": {
         "route_id": "action_ground",
         "topics": [
-          "cs.LG",
-          "cs.RO",
-          "vision-language-action"
+          "VLA",
+          "强化学习后训练",
+          "参数高效适配器",
+          "机器人操作"
         ],
         "relevance_score": 6.25,
         "relevance_reasons": [
@@ -9477,6 +9917,14 @@
         "evidence_urls": [
           "https://arxiv.org/abs/2611.39685"
         ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.95,
+        "reason": "直接研究VLA机器人操作模型的参数高效RL后训练，属具身智能与动作学习核心范围。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-04T00:59:26Z"
       }
     },
     {
