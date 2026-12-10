@@ -1,8 +1,8 @@
-# 世界模型与 Physical AI 每日更新 · 2026-12-09
+# 世界模型与 Physical AI 每日更新 · 2026-12-10
 
 - 今日审核入图：0
-- 今日新增候选：56
-- 待审核总数：2300
+- 今日新增候选：46
+- 待审核总数：2346
 
 ## 已审核入图
 
@@ -10,62 +10,52 @@
 
 ## 待审核候选
 
-- `arxiv:2612.13701` [Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models](https://arxiv.org/abs/2612.13701) · 相关性 14.5
-- `arxiv:2612.13675` [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](https://arxiv.org/abs/2612.13675) · 相关性 5.0
-- `arxiv:2612.13645` [Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models](https://arxiv.org/abs/2612.13645) · 相关性 7.88
-- `arxiv:2612.13613` [VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms](https://arxiv.org/abs/2612.13613) · 相关性 5.5
-- `arxiv:2612.13611` [VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models](https://arxiv.org/abs/2612.13611) · 相关性 21.88
-- `arxiv:2612.13580` [FlashRUA: Fast and Safe Robot-Use Agents via Action--Stop Decoupling](https://arxiv.org/abs/2612.13580) · 相关性 5.62
-- `arxiv:2612.13532` [Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532) · 相关性 7.5
-- `arxiv:2612.13504` [What Memory Do World Models Need?](https://arxiv.org/abs/2612.13504) · 相关性 12.5
-- `arxiv:2612.13474` [CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation](https://arxiv.org/abs/2612.13474) · 相关性 5.62
-- `arxiv:2612.13438` [LeapBot-CE: Learning Cloud-Edge Interfaces for Asynchronous World Action Models](https://arxiv.org/abs/2612.13438) · 相关性 13.0
-- `arxiv:2612.13404` [PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding](https://arxiv.org/abs/2612.13404) · 相关性 5.62
-- `arxiv:2612.13376` [A Non-Visual, Ego-Centric Predictive World Model for RoboCup Soccer Games](https://arxiv.org/abs/2612.13376) · 相关性 6.75
-- `arxiv:2612.13298` [What Do Continual World Action Models Actually Forget?](https://arxiv.org/abs/2612.13298) · 相关性 8.0
-- `arxiv:2612.13296` [Knowing Where It Matters: Branching Off Demonstrations for On-Policy and Corrective Preferences in VLA Post-Training](https://arxiv.org/abs/2612.13296) · 相关性 5.0
-- `arxiv:2612.13264` [Height-Aware World Modeling for Continuous Vision-and-Language Navigation](https://arxiv.org/abs/2612.13264) · 相关性 9.25
-- `arxiv:2612.13258` [WorldAA: A Unified Framework for World Model Evaluation and Capability Analysis](https://arxiv.org/abs/2612.13258) · 相关性 24.25
-- `arxiv:2612.13239` [PhysGuide: Steering Robotic Actions through Active Physical Perception](https://arxiv.org/abs/2612.13239) · 相关性 5.62
-- `arxiv:2612.13205` [JanusWorld: Your World Generator is Also a World Memorizer](https://arxiv.org/abs/2612.13205) · 相关性 10.0
-- `arxiv:2612.13192` [GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling](https://arxiv.org/abs/2612.13192) · 相关性 11.88
-- `arxiv:2612.13170` [ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models](https://arxiv.org/abs/2612.13170) · 相关性 16.0
-- `arxiv:2612.13168` [WorldRehearsal: A Training-Free Agent System for Control and Memory in Video World Models](https://arxiv.org/abs/2612.13168) · 相关性 12.5
-- `arxiv:2612.13120` [vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics](https://arxiv.org/abs/2612.13120) · 相关性 12.75
-- `arxiv:2612.13049` [ExoRoute: Activity-Aware Exocentric Conditioning for Exocentric-to-Egocentric Video Generation](https://arxiv.org/abs/2612.13049) · 相关性 14.0
-- `arxiv:2612.13043` [RayMem: Ray-Indexed Memory for Consistent Video World Models](https://arxiv.org/abs/2612.13043) · 相关性 12.5
-- `arxiv:2612.13011` [MoBridge: Learning Transferable Latent Actions for Cross-Embodiment World Modeling](https://arxiv.org/abs/2612.13011) · 相关性 8.75
-- `arxiv:2612.13006` [HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning](https://arxiv.org/abs/2612.13006) · 相关性 12.5
-- `arxiv:2612.13002` [PIVOT: Policy Improvement via Trust-Region Optimization from Deployment Experience](https://arxiv.org/abs/2612.13002) · 相关性 5.5
-- `arxiv:2612.12981` [AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.12981) · 相关性 7.5
-- `arxiv:2612.12927` [Structured Experience Distillation for VLA Self-Improvement](https://arxiv.org/abs/2612.12927) · 相关性 5.5
-- `arxiv:2612.12919` [PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies](https://arxiv.org/abs/2612.12919) · 相关性 6.75
-- `arxiv:2612.12911` [Embodied Veto for Vision-Language-Action Policies: Training-Free Runtime Subtask Selection via Low-Level Trajectory Previews](https://arxiv.org/abs/2612.12911) · 相关性 6.75
-- `arxiv:2612.12818` [RoboAct-WorldVLA: Reinforcing Action Generation with a Latent Action-Understanding World Model](https://arxiv.org/abs/2612.12818) · 相关性 11.75
-- `arxiv:2612.12812` [Integrating Symbolic and World Model Planning via Learned Abstraction and Concretization](https://arxiv.org/abs/2612.12812) · 相关性 11.75
-- `arxiv:2612.12801` [IGAS: Imagination-Guided Automated Attack Search for World Models](https://arxiv.org/abs/2612.12801) · 相关性 12.5
-- `arxiv:2612.12714` [Journey Dataset: Connecting Scenes and Motion Along a 400km Walk](https://arxiv.org/abs/2612.12714) · 相关性 16.0
-- `arxiv:2612.12668` [RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation](https://arxiv.org/abs/2612.12668) · 相关性 5.62
-- `arxiv:2612.12638` [PhaseTex: Phase-Guided Multi-View Texture Attacks on Vision-Language-Action Models](https://arxiv.org/abs/2612.12638) · 相关性 6.75
-- `arxiv:2612.12633` [Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation](https://arxiv.org/abs/2612.12633) · 相关性 5.5
-- `arxiv:2612.12622` [MimicPhys: Execution-Aware Video Motion Capture for Humanoids with a Differentiable World Model](https://arxiv.org/abs/2612.12622) · 相关性 6.75
-- `arxiv:2612.12606` [Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs](https://arxiv.org/abs/2612.12606) · 相关性 5.0
-- `arxiv:2612.12567` [Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study](https://arxiv.org/abs/2612.12567) · 相关性 5.62
-- `arxiv:2612.12541` [DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling](https://arxiv.org/abs/2612.12541) · 相关性 7.5
-- `arxiv:2612.12429` [Contact as a Unified World-Model Interface for Humanoid Whole-Body Interaction](https://arxiv.org/abs/2612.12429) · 相关性 10.5
-- `arxiv:2612.12375` [ProxyPilot: Render-Aware Physical Adversarial Patches for Robot Policies](https://arxiv.org/abs/2612.12375) · 相关性 11.62
-- `arxiv:2612.12304` [Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models](https://arxiv.org/abs/2612.12304) · 相关性 6.25
-- `arxiv:2612.12151` [FGA-WAM: Flexible Grounded Acceleration Across Autoregressive and Non-Autoregressive World Action Models through Joint Video-Action Signals](https://arxiv.org/abs/2612.12151) · 相关性 7.5
-- `arxiv:2612.12116` [WrenchVLA: Learning Direct Wrench Control from Motion Demonstrations](https://arxiv.org/abs/2612.12116) · 相关性 5.5
-- `arxiv:2612.12066` [Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware](https://arxiv.org/abs/2612.12066) · 相关性 5.5
-- `arxiv:2612.12040` [Kinodynamic Motion Diffusion via Temporal-Difference Learning](https://arxiv.org/abs/2612.12040) · 相关性 10.5
-- `arxiv:2612.12009` [Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.12009) · 相关性 6.25
-- `arxiv:2612.11970` [One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models](https://arxiv.org/abs/2612.11970) · 相关性 17.5
-- `arxiv:2612.11964` [PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models](https://arxiv.org/abs/2612.11964) · 相关性 6.75
-- `arxiv:2612.11927` [CoWorld: Expanding World Modeling to Diverse and Realistic Multi-Agent Environments](https://arxiv.org/abs/2612.11927) · 相关性 16.25
-- `arxiv:2612.11911` [Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models](https://arxiv.org/abs/2612.11911) · 相关性 8.0
-- `arxiv:2612.11873` [A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning](https://arxiv.org/abs/2612.11873) · 相关性 11.5
-- `arxiv:2612.11851` [WorldTruth: Benchmarking Failure Fidelity in Robotic World Models](https://arxiv.org/abs/2612.11851) · 相关性 16.12
+- `arxiv:2612.15351` [Efficient Real-World RL Post-Training in OOD Environments](https://arxiv.org/abs/2612.15351) · 相关性 5.5
+- `arxiv:2612.15307` [WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction](https://arxiv.org/abs/2612.15307) · 相关性 19.5
+- `arxiv:2612.15277` [Steer-S1: Scaling World-Action Models via Steerability Pretraining](https://arxiv.org/abs/2612.15277) · 相关性 5.5
+- `arxiv:2612.15249` [HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2612.15249) · 相关性 5.0
+- `arxiv:2612.15228` [RoboExam: A Shared-Task Benchmark for Robotic Components and Systems](https://arxiv.org/abs/2612.15228) · 相关性 13.62
+- `arxiv:2612.15210` [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) · 相关性 5.0
+- `arxiv:2612.15199` [DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding](https://arxiv.org/abs/2612.15199) · 相关性 16.75
+- `arxiv:2612.15177` [Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data](https://arxiv.org/abs/2612.15177) · 相关性 8.12
+- `arxiv:2612.15069` [Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models](https://arxiv.org/abs/2612.15069) · 相关性 8.0
+- `arxiv:2612.15008` [AMODE: Action-Grounded Motion Decomposition for Efficient Visual World Models](https://arxiv.org/abs/2612.15008) · 相关性 15.5
+- `arxiv:2612.14899` [MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies](https://arxiv.org/abs/2612.14899) · 相关性 11.88
+- `arxiv:2612.14886` [PRESAGE: Predictive RErouting for Safe Action GEneration](https://arxiv.org/abs/2612.14886) · 相关性 5.5
+- `arxiv:2612.14879` [DAGR-WAM: Delayed Action-Gradient Release for World Action Models](https://arxiv.org/abs/2612.14879) · 相关性 7.5
+- `arxiv:2612.14854` [FAWN: Future-Aligned World-Model Navigation](https://arxiv.org/abs/2612.14854) · 相关性 10.0
+- `arxiv:2612.14847` [FairACT: Evaluating Demographic Fairness in Vision-Language-Action Models](https://arxiv.org/abs/2612.14847) · 相关性 7.75
+- `arxiv:2612.14844` [PAD-WAM: Predict As Needed in World Action Model](https://arxiv.org/abs/2612.14844) · 相关性 9.5
+- `arxiv:2612.14830` [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](https://arxiv.org/abs/2612.14830) · 相关性 12.5
+- `arxiv:2612.14717` [FlashVLA: Wiener-Gated Asynchronous Event-VLA for High-Speed, Extreme Low-Light, and 3D Dynamic Manipulation](https://arxiv.org/abs/2612.14717) · 相关性 5.5
+- `arxiv:2612.14682` [Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners](https://arxiv.org/abs/2612.14682) · 相关性 5.62
+- `arxiv:2612.14672` [Replacing QKV with a Comparison Operator](https://arxiv.org/abs/2612.14672) · 相关性 10.0
+- `arxiv:2612.14630` [Conditioning on Control: A Latent World Model for Cross-Plant Anomaly Detection](https://arxiv.org/abs/2612.14630) · 相关性 6.25
+- `arxiv:2612.14599` [GeoAct: Explicit Geometric Action Decoding for Vision-Language-Action Models](https://arxiv.org/abs/2612.14599) · 相关性 6.75
+- `arxiv:2612.14504` [InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction](https://arxiv.org/abs/2612.14504) · 相关性 8.0
+- `arxiv:2612.14495` [Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation](https://arxiv.org/abs/2612.14495) · 相关性 6.75
+- `arxiv:2612.14488` [ViewLA: Recovering Frozen VLA Performance through Active Camera Control](https://arxiv.org/abs/2612.14488) · 相关性 5.5
+- `arxiv:2612.14455` [EXSM: A Compiled Physical Self-Model Framework for Embodied Foundation Models](https://arxiv.org/abs/2612.14455) · 相关性 6.75
+- `arxiv:2612.14443` [Dynamics-Supervised Continuous Action Learning](https://arxiv.org/abs/2612.14443) · 相关性 11.5
+- `arxiv:2612.14417` [Large Language Models Can Edit Robot Policies in Weight Space](https://arxiv.org/abs/2612.14417) · 相关性 5.62
+- `arxiv:2612.14407` [Physical-Action Distillation: Learning VLA Policies from Heterogeneous Black-Box Teachers](https://arxiv.org/abs/2612.14407) · 相关性 5.5
+- `arxiv:2612.14388` [RoboMemo: Semantic-Guided Online Memory for Long-Horizon Vision-Language-Action Policies](https://arxiv.org/abs/2612.14388) · 相关性 6.75
+- `arxiv:2612.14355` [Bind-and-Reconstruct Post-Training for VLA In-Context Learning](https://arxiv.org/abs/2612.14355) · 相关性 5.0
+- `arxiv:2612.14342` [RayWrist: Geometry-Guided Wrist-Token Completion for Frozen Vision-Language-Action Models](https://arxiv.org/abs/2612.14342) · 相关性 6.75
+- `arxiv:2612.14321` [Back to Structure: Refining Object State Predictions in World Models with Latent Graph Representations](https://arxiv.org/abs/2612.14321) · 相关性 12.5
+- `arxiv:2612.14241` [Towards Safe Robotic Perception: A Black-Box Defense Against Typographic and Visual Jailbreak Attacks in LVLMs](https://arxiv.org/abs/2612.14241) · 相关性 4.62
+- `arxiv:2612.14234` [Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back](https://arxiv.org/abs/2612.14234) · 相关性 6.25
+- `arxiv:2612.14212` [Autonomous Driving as Physical AI Coach for High-Performance Driving](https://arxiv.org/abs/2612.14212) · 相关性 6.25
+- `arxiv:2612.14139` [Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model](https://arxiv.org/abs/2612.14139) · 相关性 6.75
+- `arxiv:2612.14080` [GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests](https://arxiv.org/abs/2612.14080) · 相关性 12.5
+- `arxiv:2612.14078` [GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models](https://arxiv.org/abs/2612.14078) · 相关性 6.25
+- `arxiv:2612.14069` [Locking and Unlocking Modules: Contextual Inference From Motor Learning for Adaptive Agents](https://arxiv.org/abs/2612.14069) · 相关性 5.0
+- `arxiv:2612.14004` [Asking Only When Necessary: Selective Human Intervention for Lab-Protocol-Aware VLA Adaptation](https://arxiv.org/abs/2612.14004) · 相关性 5.5
+- `arxiv:2612.13857` [EgoExoWM: Agent-Environment Factorization for World Models](https://arxiv.org/abs/2612.13857) · 相关性 13.0
+- `arxiv:2612.13848` [Agentic Progress Estimation for Robotic Tasks](https://arxiv.org/abs/2612.13848) · 相关性 5.62
+- `arxiv:2612.13841` [Cloning Atari Worlds: Learning Games in the Weights](https://arxiv.org/abs/2612.13841) · 相关性 10.0
+- `arxiv:2612.13815` [Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment](https://arxiv.org/abs/2612.13815) · 相关性 6.62
+- `arxiv:2612.13812` [C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots](https://arxiv.org/abs/2612.13812) · 相关性 5.62
 
 ## 审核命令
 
