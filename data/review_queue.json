@@ -1,7 +1,576 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T14:43:04Z",
+  "updated_at": "2026-12-14T13:55:35Z",
   "papers": [
+    {
+      "id": "arxiv:2612.19034",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "title_zh": "PLAMI：面向长时程操作的高效机器人智能体",
+      "authors": [
+        "Sara Pieri",
+        "Paul Pacaud",
+        "Josef Sivic",
+        "Shizhe Chen",
+        "Cordelia Schmid"
+      ],
+      "affiliations": [],
+      "abstract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+      "summary_zh": "以冻结VLA策略执行子任务，通过结构化执行报告与紧凑视觉摘要监控进度、诊断失败，并决定重试或直接控制干预，无需特权状态；在RoboCasa365等长时程任务上显著提升。",
+      "contribution_zh": "提出PLAMI智能体框架，用执行报告与视觉摘要监控冻结VLA执行并选择性干预，RoboCasa365成功率+16.7、推理成本降3.6倍。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.19034",
+        "url": "https://arxiv.org/abs/2612.19034",
+        "pdf_url": "https://arxiv.org/pdf/2612.19034v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T18:59:41Z",
+        "updated_at": "2026-12-11T18:59:41Z"
+      },
+      "taxonomy": {
+        "route_id": "action_ground",
+        "topics": [
+          "视觉语言动作模型",
+          "长时程操作",
+          "智能体框架",
+          "失败恢复",
+          "机器人操作"
+        ],
+        "relevance_score": 5.62,
+        "relevance_reasons": [
+          "vision-language-action",
+          "robot"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.19034"
+        ],
+        "source_comment": "Project page: https://www.di.ens.fr/willow/research/plami/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.92,
+        "reason": "提出冻结VLA与智能体协同的长时程操作框架，具真机与基准验证，属具身智能范畴。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
+    {
+      "id": "arxiv:2612.19032",
+      "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+      "title_zh": "视觉思维动作模型：把视频基础模型落地到可泛化机器人操作",
+      "authors": [
+        "Juncheng Mu",
+        "Chengyu Bai",
+        "Longfei Li",
+        "Chenxiao Zhang",
+        "Youliang Zhang",
+        "Shaoting Qiao",
+        "Heyuan Yao",
+        "Hao Luo",
+        "Zhilong Zhang",
+        "Guanghao Li",
+        "Shanghang Zhang",
+        "Boyi Li",
+        "Huazhe Xu",
+        "Qian Wang"
+      ],
+      "affiliations": [],
+      "abstract": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual event, preserving the native joint generation paradigm of pretrained video models. An inverse dynamics model compiles each visual plan into compact, action-grounded memory, which a vision-language-action expert reuses for high-frequency feedback control. This design decouples the semantic horizon of visual planning from the frequency of physical execution. With only approximately 20 hours of target-embodiment adaptation data, the MiniMax H3 video expert achieves 88.13% visual instruction following on RoboDojo-Open. VTA achieves 83.8% success on RoboTwin Clean2Random and 81% across five unseen real-world tasks without task-specific fine-tuning. Compared with GPT-6 Astra direct control, VTA achieves comparable success (81% vs. 84%) with an approximately 36x speedup, reducing average task completion time from approximately 15 minutes to 25 seconds. Beyond execution, visual thought serves as a reusable interface for multimodal in-context learning, dense reward guidance, and synthetic demonstration generation. These results suggest that broad manipulation knowledge can be acquired through large-scale video pretraining and grounded in efficient robot control with limited embodiment-specific data.",
+      "summary_zh": "VTA用“视觉思维”稠密时空表征把视频先验落地为操作：子任务级视觉规划、逆动力学编译为动作记忆、VLA专家高频控制；仅20小时适配数据，真机五任务81%，提速约36倍。",
+      "contribution_zh": "解耦视觉规划的语义时域与物理执行频率，以极少具身适配数据将视频先验转为闭环操作策略，并可复用为上下文学习、奖励与合成示范接口。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.19032",
+        "url": "https://arxiv.org/abs/2612.19032",
+        "pdf_url": "https://arxiv.org/pdf/2612.19032v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T18:59:17Z",
+        "updated_at": "2026-12-11T18:59:17Z"
+      },
+      "taxonomy": {
+        "route_id": "action_ground",
+        "topics": [
+          "embodied_ai",
+          "vla",
+          "robot_manipulation",
+          "video_foundation_model",
+          "action_grounding",
+          "inverse_dynamics",
+          "visual_planning"
+        ],
+        "relevance_score": 5.62,
+        "relevance_reasons": [
+          "vision-language-action",
+          "robot"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.19032"
+        ],
+        "source_comment": "28 pages, 13 figures. Project page: https://visual-thought-action-model.github.io/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "视频基础模型落地为闭环机器人操作，属VLA与动作条件预测范畴",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
+    {
+      "id": "arxiv:2612.18985",
+      "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "title_zh": "动作条件视频世界模型作为通用机器人数据平台",
+      "authors": [
+        "Weiyang Jin",
+        "Haoyu Wu",
+        "Songchun Zhang",
+        "Jun-hao Zhuang",
+        "Yaowei Li",
+        "Zihan Su",
+        "Yuming Li",
+        "Haoran Li",
+        "Xinyu Lian",
+        "Xiaoxiao Ma",
+        "Sihan Xu",
+        "Shuai Liu",
+        "Haoyang Huang",
+        "Zeyue Xue",
+        "Nan Duan",
+        "Xihui Liu"
+      ],
+      "affiliations": [],
+      "abstract": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.",
+      "summary_zh": "Echo-RoboWorld将动作条件视频世界模型适配头相机视角并投影末端目标引导双臂，生成片段附命令动作与来源。在WorldArena、ERWBench优于基线，扩数据降低动作损失，RoboTwin微调提升Elo。",
+      "contribution_zh": "提出可审计的机器人视频数据平台，验证动作跟随与数据规模化对预训练和任务微调的双重价值。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.18985",
+        "url": "https://arxiv.org/abs/2612.18985",
+        "pdf_url": "https://arxiv.org/pdf/2612.18985v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T18:42:05Z",
+        "updated_at": "2026-12-11T18:42:05Z"
+      },
+      "taxonomy": {
+        "route_id": "gen_simulator",
+        "topics": [
+          "机器人世界模型",
+          "动作条件视频生成",
+          "机器人数据平台",
+          "策略预训练"
+        ],
+        "relevance_score": 10.62,
+        "relevance_reasons": [
+          "world model",
+          "robot",
+          "action-conditioned"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.18985"
+        ],
+        "source_comment": "37 pages, 17 figures. Project page: https://waynejin0918.github.io/echo-roboworld-page/"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.93,
+        "reason": "动作条件视频世界模型用于机器人数据生成与策略训练，属核心收录范围",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
+    {
+      "id": "arxiv:2612.18975",
+      "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",
+      "title_zh": "拓扑决定可操控性：V-JEPA 2物理变量的几何与因果控制",
+      "authors": [
+        "Vishal Das",
+        "Vivek Khetan"
+      ],
+      "affiliations": [],
+      "abstract": "Video world models learn rich motion representations, yet linear decodability does not guarantee causal control. We study a frozen V-JEPA 2 encoder on a simplified synthetic testbed (16-frame single-disk videos) to isolate how representation geometry governs steering across direction, speed, and acceleration. Under leak-free salience pooling and held-out-value evaluation, all three variables are strongly linearly decodable and, contrary to prior claims, comparably redundant (67-71 rounds of linear probe erasure before $R^2$ halves). Instead, topology separates them: speed and acceleration lie on open curves, whereas direction forms a closed ring separating motion axis from travel direction. This ring exposes two linear steering failures. First, straight-line edits stray off the representation curve for all three variables, yet break only for direction in our tests. Straight paths across the ring cut through its hollow center (0/1,148 clips), creating \"ghost states\" where motion axis and speed survive while direction collapses. Second, even when linear steering jumps directly to a valid direction at layer 16, downstream encoder attention rotates it away (77% of decay), leaving only 25% of the shift four blocks later. In contrast, a single on-manifold edit targeting a periodic spline keeps 76% after four blocks (3.6x linear steering at matched size) and beats four-layer linear clamping at similar cost. Most importantly, it redirects V-JEPA 2's 12-layer latent predictor onto the target direction (89% of achievable gain vs. 6.6% for linear steering, or 38% at matched size). While margins may shift in complex natural video, satisfying a linear probe is not the same as steering a world model.",
+      "summary_zh": "用合成单圆盘视频研究冻结V-JEPA 2编码器：方向、速度、加速度线性可解码性相当，但方向构成闭环，线性编辑产生“幽灵状态”；沿流形样条编辑可保留位移并有效引导12层潜变量预测器。",
+      "contribution_zh": "揭示拓扑决定可操控性：闭环流形上线性编辑失效，流形内样条编辑能将潜变量预测器定向引导，优于线性插值与钳制。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.18975",
+        "url": "https://arxiv.org/abs/2612.18975",
+        "pdf_url": "https://arxiv.org/pdf/2612.18975v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T18:33:13Z",
+        "updated_at": "2026-12-11T18:33:13Z"
+      },
+      "taxonomy": {
+        "route_id": "jepa",
+        "topics": [
+          "世界模型",
+          "V-JEPA 2",
+          "表征几何",
+          "潜空间操控",
+          "因果控制",
+          "物理变量"
+        ],
+        "relevance_score": 16.25,
+        "relevance_reasons": [
+          "world model",
+          "world models",
+          "jepa"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.18975"
+        ],
+        "source_comment": "30 pages, 16 figures, 12 tables"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.82,
+        "reason": "研究V-JEPA 2表征几何与因果可控性，直指世界模型可控性核心问题",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
+    {
+      "id": "arxiv:2612.18840",
+      "title": "Dash3R: Learning and Evaluating In-the-wild Dashcam Odometry",
+      "title_zh": "",
+      "authors": [
+        "Pujith Kachana",
+        "Samuel Li",
+        "Juan Jose Tarrio",
+        "Zhengqing Wang",
+        "Flavian Pegado",
+        "Jiezhi Yang",
+        "Thomas Kollar",
+        "Prajwal Chidananda",
+        "Saurabh Nair",
+        "Yasutaka Furukawa",
+        "Matthew Brown"
+      ],
+      "affiliations": [],
+      "abstract": "We present Dash3R and Dash3R-Bench, a training and evaluation recipe and benchmark to extend visual odometry to in-the-wild dashcam video, where neither training labels nor evaluation ground truth exist. The Dash3R model is a feed-forward metric visual odometry model trained jointly on pose-labeled driving data and 24M unlabeled dashcam clips. Dash3R performs latent-action world modeling over DINOv3 features, so self-supervision shapes the pose representation without pose labels. Dash3R-Bench is a public benchmark for ego-motion beyond instrumented capture. It pairs RTK/INS ground truth for 1,000 diverse, curated fleet scenes with 1,000 online dashcam videos, scored by the label-free Track Reprojection Error (TRE) as a proxy metric. We release Dash3R-Bench with the clips, ground-truth trajectories, precomputed tracks, and evaluation code. The Dash3R model is state-of-the-art on Sim(3)-aligned trajectory error on fleet driving data, and achieves the lowest TRE on in-the-wild dashcam data.",
+      "summary_zh": "",
+      "contribution_zh": "",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.18840",
+        "url": "https://arxiv.org/abs/2612.18840",
+        "pdf_url": "https://arxiv.org/pdf/2612.18840v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T17:06:57Z",
+        "updated_at": "2026-12-11T17:06:57Z"
+      },
+      "taxonomy": {
+        "route_id": "latent_wm",
+        "topics": [
+          "cs.CV",
+          "world model"
+        ],
+        "relevance_score": 5.0,
+        "relevance_reasons": [
+          "world model"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.18840"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.18668",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "title_zh": "Thinker-RSI：面向人形机器人的自我改进智能体框架",
+      "authors": [
+        "Thinker Team",
+        "Peng Gao",
+        "Jichao Jiao",
+        "Wenhao Li",
+        "Chen Liao",
+        "Daqin Luo",
+        "Baiyu Pan",
+        "Xiao Ren",
+        "Jiyuan Wang",
+        "Yiming Wang",
+        "Xiongwei Zhao",
+        "Yu Zheng"
+      ],
+      "affiliations": [],
+      "abstract": "Building autonomous humanoid robots requires not only diverse motor skills but also the ability to reason, coordinate, and improve through experience. We introduce Thinker-RSI, a self-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and real-time control for tabletop manipulation and whole-body loco-manipulation. {Thinker-RSI adopts a three-system architecture, integrating a reasoning agent (S2), a heterogeneous skill library (S1), and a real-time control system (S0). By combining vision-language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics, Thinker-RSI enables predictive action review, geometry-grounded motion planning, and closed-loop execution. At its core is a dual-loop recursive self-improvement mechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors through accumulated experience, while Policy RSI improves the underlying models through learning from execution feedback. We evaluate Thinker-RSI across multiple simulation benchmarks, including RoboDojo, RoboColiseum, and DexJoCo, as well as real-world tasks on the UBTECH humanoid robot. Our experiments demonstrate the effectiveness of the framework in skill orchestration, adaptive execution, and experience-driven improvement, paving the way toward general-purpose humanoid robots capable of continuous self-improvement.",
+      "summary_zh": "提出三层架构（S2推理智能体、S1异构技能库、S0实时控制）的人形机器人智能体框架，融合视觉语言动作模型、世界动作模型与几何条件运动生成，实现动作预演、闭环执行与双环路递归自我改进，并在多个仿真基准与真实UBTECH人形机器人上验证。",
+      "contribution_zh": "统一推理、技能编排与实时控制的三系统harness，提出Harness RSI与Policy RSI双环路经验自改进机制，在多仿真基准与真实人形机器人上验证技能编排与自适应执行效果。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.18668",
+        "url": "https://arxiv.org/abs/2612.18668",
+        "pdf_url": "https://arxiv.org/pdf/2612.18668v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T15:17:25Z",
+        "updated_at": "2026-12-11T15:17:25Z"
+      },
+      "taxonomy": {
+        "route_id": "action_ground",
+        "topics": [
+          "embodied_ai",
+          "humanoid_robot",
+          "vla",
+          "world_action_model",
+          "skill_orchestration",
+          "self_improvement"
+        ],
+        "relevance_score": 5.62,
+        "relevance_reasons": [
+          "vision-language-action",
+          "robot"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.18668"
+        ],
+        "source_comment": "Project page"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.9,
+        "reason": "人形机器人自我改进智能体框架，融合VLA与世界动作模型做操作与全身作业，属具身智能核心。",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
+    {
+      "id": "arxiv:2612.18615",
+      "title": "DECODE: Decoupling Unpredictable Content from Drift in Self-Distillation for Long Autoregressive Video Generation",
+      "title_zh": "DECODE：在长自回归视频生成的自蒸馏中解耦不可预测内容与漂移",
+      "authors": [
+        "Xiaoxi Liang",
+        "Yishan Huang",
+        "Jiasheng Zhang",
+        "Renlong Chen"
+      ],
+      "affiliations": [],
+      "abstract": "Autoregressive (AR) video generation, with its streaming and interactive nature, has become a key building block for world models, game engines, and virtual companions, but suffers from severe drift as errors accumulate over long rollouts. Recently, methods based on on-policy self-distillation (OPSD) have been introduced to address this problem, as they provide denser supervision over longer windows than Forcing-based methods. However, existing OPSD-based methods either suffer from severe degradation or achieve only limited gains. In this work, we first find that the drift co-occurs with natural motion, and the resulting unpredictable content degrades the output under the regression loss of OPSD. To this end, we propose DECODE, a novel self-distillation framework that decouples the unpredictable content from the drift on both the data and the training sides. On the data side, we propose Drift Grafting, which adds the difference between the student's online rollout and the real video onto the clean history, preserving the real content while carrying the student's own drift. To further avoid the unpredictable high-frequency details superimposed by grafting, on the training side, we propose Target Projection Supervision, which makes the teacher supervise the student only in the low-frequency band. Besides, we introduce a Content-root Anchor to keep the opening clean. We conduct extensive experiments and demonstrate that DECODE surpasses current state-of-the-art self-distillation methods on VBench-Long and additional drift-sensitive metrics.",
+      "summary_zh": "针对自回归视频生成长时滚动中的漂移问题，提出 DECODE 自蒸馏框架：用漂移嫁接在干净历史上注入学生自身漂移，并以目标投影监督只在低频段监督，保持真实内容。在 VBench-Long 与漂移敏感指标上超过现有自蒸馏方法。",
+      "contribution_zh": "提出漂移嫁接与目标投影监督，解耦不可预测内容与漂移，缓解长自回归视频生成的漂移累积。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.18615",
+        "url": "https://arxiv.org/abs/2612.18615",
+        "pdf_url": "https://arxiv.org/pdf/2612.18615v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T14:50:20Z",
+        "updated_at": "2026-12-11T14:50:20Z"
+      },
+      "taxonomy": {
+        "route_id": "gen_simulator",
+        "topics": [
+          "视频生成",
+          "自蒸馏",
+          "长时漂移"
+        ],
+        "relevance_score": 12.5,
+        "relevance_reasons": [
+          "world model",
+          "world models",
+          "video generation"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.18615"
+        ],
+        "source_comment": "28 pages, 13 figures, 16 tables. Project page: https://shawksliang.github.io/DECODE/ Code: https://github.com/shawksliang/DECODE"
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "reject",
+        "confidence": 0.72,
+        "reason": "纯视频生成自蒸馏方法，无动作条件与机器人/具身实验，未直接服务物理智能",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
+    {
+      "id": "arxiv:2612.18550",
+      "title": "EmbodiChain: Generative Simulation and Model Learning for Physical AI",
+      "title_zh": "EmbodiChain：面向物理AI的生成式仿真与模型学习平台",
+      "authors": [
+        "Yueci Deng",
+        "Junhui Chen",
+        "Yulong Wu",
+        "Menghong Xie",
+        "Yang Ju",
+        "Tao Wang",
+        "Siyuan Chen",
+        "Chen Ma",
+        "Keqi Ye",
+        "Zihao Yang",
+        "LiZhe Chen",
+        "Jian Chen",
+        "Jietao Chen",
+        "Lihao Zheng",
+        "Yunxin Tai",
+        "Yanjun Wei",
+        "Sheng Xu",
+        "Muzi Wang",
+        "Jiadong Lin",
+        "Wenda Shi",
+        "Xudong Han",
+        "Chen Yang",
+        "Chunhui Wen",
+        "Ruiyi Zhao",
+        "Ruixiang Wang",
+        "Zhen Yang",
+        "Ruixin Wu",
+        "Fengkai Liu",
+        "Chengkun Li",
+        "Kecheng Li",
+        "Ruixin Jin",
+        "Guiliang Liu",
+        "Kui Jia"
+      ],
+      "affiliations": [],
+      "abstract": "Physical AI requires learning both how the physical world evolves and how embodied agents can act within it. Scaling these capabilities calls for diverse, physically grounded experience and computational models that support prediction, interaction, and decision-making. We present EmbodiChain, a unified platform that connects Generative Simulation with neural policy and dynamics model learning. EmbodiChain unifies Real2Sim and Gen2Sim to construct simulation-ready worlds and expand the range of simulated interactions through structured variations in assets, scenes, and robot motions. DexSim provides high-performance multiphysics simulation and high-fidelity, high-throughput multimodal batch rendering, including differentiable 3D Gaussian Splatting and relightable Gaussian-mesh rendering. The DexUni Solver supports rigid, articulated, deformable, and fluid dynamics through compositional and coupled implicit backends. A shared task execution layer binds declarative robot task specifications to robots and scenes, composes reusable skills, and evaluates physical outcomes. The resulting experience supports imitation learning, reinforcement learning, and supervised dynamics modeling. By combining numerical simulation with learned dynamics, EmbodiChain enables model-based prediction, planning, and differentiable policy optimization. Benchmarks and application studies examine simulation performance and fidelity, cross-embodiment task execution, experience generation, and model learning for manipulation and locomotion. We envision a paradigm in which simulated worlds and embodied intelligence evolve together, enabling Physical AI systems to continually acquire physical knowledge and develop transferable skills through the integration of simulation, learning, and real-world interaction.",
+      "summary_zh": "提出EmbodiChain平台，将Real2Sim与Gen2Sim结合构建可仿真世界，通过资产、场景与机器人运动的结构化变化扩展交互经验，并用共享任务执行层支撑模仿学习、强化学习与动力学建模。",
+      "contribution_zh": "统一生成式仿真与神经策略/动力学学习：DexSim高保真多模态批渲染与可微高斯泼溅，DexUni求解器支持刚体、铰接、变形体与流体，实现仿真与学习闭环。",
+      "source": {
+        "kind": "arxiv",
+        "external_id": "2612.18550",
+        "url": "https://arxiv.org/abs/2612.18550",
+        "pdf_url": "https://arxiv.org/pdf/2612.18550v1"
+      },
+      "publication": {
+        "status": "preprint",
+        "venue": "arXiv",
+        "venue_id": "arXiv",
+        "published_at": "2026-12-11T14:13:04Z",
+        "updated_at": "2026-12-11T14:13:04Z"
+      },
+      "taxonomy": {
+        "route_id": "gen_simulator",
+        "topics": [
+          "生成式仿真",
+          "机器人仿真平台",
+          "动力学模型学习",
+          "多物理仿真",
+          "可微渲染",
+          "跨本体任务执行"
+        ],
+        "relevance_score": 10.75,
+        "relevance_reasons": [
+          "physical ai",
+          "robot",
+          "physics simulation"
+        ]
+      },
+      "team_node_ids": [],
+      "review": {
+        "status": "pending",
+        "notes": ""
+      },
+      "provenance": {
+        "discovered_at": "2026-12-14T13:55:38Z",
+        "source_name": "arXiv Physical AI / World Models",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.18550"
+        ]
+      },
+      "ai_review": {
+        "mode": "shadow",
+        "decision": "approve",
+        "confidence": 0.94,
+        "reason": "面向物理AI的生成式仿真与动力学学习统一平台，直接服务具身智能",
+        "model": "deepseek-v4-flash",
+        "reviewed_at": "2026-12-14T13:55:35Z"
+      }
+    },
     {
       "id": "arxiv:2612.17317",
       "title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
